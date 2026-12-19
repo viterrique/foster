@@ -85,6 +85,20 @@
 
   --color-saddle-dark: #8c4d2c;
   --color-saddle-darker: #743f24;
+
+  --color-success: #ddede2;
+  --color-success-foreground: #245136;
+
+  --color-warning: #f6e8ce;
+  --color-warning-foreground: #79521c;
+
+  --color-info: #e0eaf4;
+  --color-info-foreground: #305574;
+
+  --color-neutral: #e9e9e7;
+  --color-neutral-foreground: #505550;
+
+  --color-sage-dark: #365444;
 }
 
 @layer base {

@@ -7,7 +7,7 @@ import { Logo } from "@/components/ui/logo";
 
 export function Header() {
   return (
-    <header className="border-b border-forest/10 bg-background">
+    <header className="site-header border-b border-forest/10 bg-background">
       <Container className="flex flex-wrap items-center justify-between gap-x-8">
         <Link
           href="/"

@@ -1,0 +1,107 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+
+import { buttonVariants } from "@/components/ui/button";
+import { contactNavigation, mainNavigation } from "@/data/navigation";
+
+export function MobileNavigation() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const menuId = useId();
+
+  function toggleMenu() {
+    setIsOpen((previous) => !previous);
+  }
+
+  function closeMenu() {
+    setIsOpen(false);
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        buttonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 64rem)");
+
+    function handleBreakpointChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setIsOpen(false);
+      }
+    }
+
+    mediaQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, []);
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        onClick={toggleMenu}
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-button text-forest transition-colors duration-200 ease-foster hover:bg-sage lg:hidden"
+      >
+        {isOpen ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+      </button>
+
+      <nav
+        id={menuId}
+        aria-label="Navegação principal"
+        hidden={!isOpen}
+        className="w-full basis-full border-t border-forest/10 py-6 lg:hidden"
+      >
+        <ul className="flex flex-col gap-1">
+          {mainNavigation.map(({ label, href }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onNavigate={closeMenu}
+                className="flex min-h-12 items-center rounded-button px-3 text-base font-medium text-forest transition-colors duration-200 ease-foster hover:bg-sage"
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          href={contactNavigation.href}
+          onNavigate={closeMenu}
+          className={buttonVariants({
+            variant: "primary",
+            size: "md",
+            fullWidth: true,
+            className: "mt-6",
+          })}
+        >
+          {contactNavigation.label}
+        </Link>
+      </nav>
+    </>
+  );
+}

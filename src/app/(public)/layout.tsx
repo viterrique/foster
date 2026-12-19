@@ -1,0 +1,11 @@
+import { Header } from "@/components/layout/header";
+
+export default function PublicLayout({ children }: LayoutProps<"/">) {
+  return (
+    <>
+      <Header />
+
+      {children}
+    </>
+  );
+}

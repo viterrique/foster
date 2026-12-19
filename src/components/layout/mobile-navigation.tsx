@@ -11,6 +11,7 @@ export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
 
   const menuId = useId();
 
@@ -32,28 +33,25 @@ export function MobileNavigation() {
       }
     }
 
-    document.addEventListener("keydown", handleKeyDown);
+    function handleOutsideClick(event: MouseEvent) {
+      if (!(event.target instanceof Node)) return;
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+      const clickedButton = buttonRef.current?.contains(event.target);
+      const clickedNavigation = navigationRef.current?.contains(event.target);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 64rem)");
-
-    function handleBreakpointChange(event: MediaQueryListEvent) {
-      if (event.matches) {
+      if (!clickedButton && !clickedNavigation) {
         setIsOpen(false);
       }
     }
 
-    mediaQuery.addEventListener("change", handleBreakpointChange);
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("click", handleOutsideClick);
 
     return () => {
-      mediaQuery.removeEventListener("change", handleBreakpointChange);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("click", handleOutsideClick);
     };
-  }, []);
+  }, [isOpen]);
 
   return (
     <>

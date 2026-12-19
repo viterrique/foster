@@ -82,6 +82,9 @@
   --color-heading: var(--color-forest);
   --color-foreground: var(--color-charcoal);
   --color-muted: var(--color-stone-gray);
+
+  --color-saddle-dark: #8c4d2c;
+  --color-saddle-darker: #743f24;
 }
 
 @layer base {

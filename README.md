@@ -32,8 +32,8 @@ de cães da raça pastor-alemão para proteção e guarda pessoal, aliado ao
 acolhimento, recuperação e adoção responsável de animais em situação
 de vulnerabilidade, independentemente de sua espécie.
 
-Inspirado na ideia de acolhimento presente na animação *Mansão Foster
-para Amigos Imaginários*, o projeto nasce da convicção de que toda vida
+Inspirado na ideia de acolhimento presente na animação _Mansão Foster
+para Amigos Imaginários_, o projeto nasce da convicção de que toda vida
 merece respeito, cuidado e a oportunidade de encontrar um lar.
 
 O site tem como objetivo apresentar a instituição, seus valores, sua
@@ -163,25 +163,25 @@ cada animal tenha um lugar para onde retornar.
 
 ### Frontend
 
-| Tecnologia | Finalidade |
-| --- | --- |
-| [Next.js](https://nextjs.org/) | Framework e gerenciamento de rotas |
-| [React](https://react.dev/) | Construção de interfaces |
-| [TypeScript](https://www.typescriptlang.org/) | Tipagem estática |
-| [Tailwind CSS](https://tailwindcss.com/) | Estilização e responsividade |
-| [Lucide React](https://lucide.dev/) | Iconografia |
+| Tecnologia                                    | Finalidade                         |
+| --------------------------------------------- | ---------------------------------- |
+| [Next.js](https://nextjs.org/)                | Framework e gerenciamento de rotas |
+| [React](https://react.dev/)                   | Construção de interfaces           |
+| [TypeScript](https://www.typescriptlang.org/) | Tipagem estática                   |
+| [Tailwind CSS](https://tailwindcss.com/)      | Estilização e responsividade       |
+| [Lucide React](https://lucide.dev/)           | Iconografia                        |
 
 ### Desenvolvimento e qualidade
 
-| Tecnologia | Finalidade |
-| --- | --- |
-| [Node.js](https://nodejs.org/) | Ambiente de execução |
-| [npm](https://www.npmjs.com/) | Gerenciamento de dependências |
-| [ESLint](https://eslint.org/) | Análise estática de código |
-| [Prettier](https://prettier.io/) | Formatação de código |
-| [Prettier Plugin Tailwind CSS](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | Ordenação das classes CSS |
-| [Git](https://git-scm.com/) | Controle de versão |
-| [GitHub](https://github.com/) | Hospedagem do código e gerenciamento do projeto |
+| Tecnologia                                                                                  | Finalidade                                      |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| [Node.js](https://nodejs.org/)                                                              | Ambiente de execução                            |
+| [npm](https://www.npmjs.com/)                                                               | Gerenciamento de dependências                   |
+| [ESLint](https://eslint.org/)                                                               | Análise estática de código                      |
+| [Prettier](https://prettier.io/)                                                            | Formatação de código                            |
+| [Prettier Plugin Tailwind CSS](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | Ordenação das classes CSS                       |
+| [Git](https://git-scm.com/)                                                                 | Controle de versão                              |
+| [GitHub](https://github.com/)                                                               | Hospedagem do código e gerenciamento do projeto |
 
 ---
 
@@ -252,17 +252,17 @@ A aplicação estará disponível em:
 
 ## ⚙️ Scripts disponíveis
 
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm run build` | Gera a build de produção |
-| `npm start` | Inicia o servidor de produção |
-| `npm run lint` | Executa a análise estática do código |
-| `npm run lint:fix` | Corrige automaticamente problemas de lint suportados |
-| `npm run format` | Formata os arquivos do projeto |
-| `npm run format:check` | Verifica a formatação sem alterar arquivos |
-| `npm run typecheck` | Gera os tipos das rotas e verifica a tipagem |
-| `npm run check` | Executa lint, verificação de formatação e tipagem |
+| Comando                | Descrição                                            |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento                 |
+| `npm run build`        | Gera a build de produção                             |
+| `npm start`            | Inicia o servidor de produção                        |
+| `npm run lint`         | Executa a análise estática do código                 |
+| `npm run lint:fix`     | Corrige automaticamente problemas de lint suportados |
+| `npm run format`       | Formata os arquivos do projeto                       |
+| `npm run format:check` | Verifica a formatação sem alterar arquivos           |
+| `npm run typecheck`    | Gera os tipos das rotas e verifica a tipagem         |
+| `npm run check`        | Executa lint, verificação de formatação e tipagem    |
 
 ### Verificação de qualidade
 
@@ -354,37 +354,37 @@ foster/
 
 ### Responsabilidade dos diretórios
 
-| Diretório | Responsabilidade |
-| --- | --- |
-| `public/brand` | Logotipos e elementos da identidade visual |
-| `public/images` | Fotografias e imagens institucionais |
-| `src/app` | Rotas, páginas, layouts e metadados |
-| `src/components/ui` | Componentes genéricos e reutilizáveis |
-| `src/components/layout` | Componentes estruturais da aplicação |
-| `src/components/home` | Componentes específicos da página inicial |
-| `src/components/animals` | Componentes relacionados aos animais |
-| `src/constants` | Constantes e configurações estáticas |
-| `src/data` | Dados locais utilizados pelo MVP |
-| `src/lib` | Configurações e integrações com bibliotecas |
-| `src/types` | Tipagens TypeScript compartilhadas |
-| `src/utils` | Funções auxiliares reutilizáveis |
+| Diretório                | Responsabilidade                            |
+| ------------------------ | ------------------------------------------- |
+| `public/brand`           | Logotipos e elementos da identidade visual  |
+| `public/images`          | Fotografias e imagens institucionais        |
+| `src/app`                | Rotas, páginas, layouts e metadados         |
+| `src/components/ui`      | Componentes genéricos e reutilizáveis       |
+| `src/components/layout`  | Componentes estruturais da aplicação        |
+| `src/components/home`    | Componentes específicos da página inicial   |
+| `src/components/animals` | Componentes relacionados aos animais        |
+| `src/constants`          | Constantes e configurações estáticas        |
+| `src/data`               | Dados locais utilizados pelo MVP            |
+| `src/lib`                | Configurações e integrações com bibliotecas |
+| `src/types`              | Tipagens TypeScript compartilhadas          |
+| `src/utils`              | Funções auxiliares reutilizáveis            |
 
 ---
 
 ## 🗺 Rotas planejadas
 
-| Rota | Página |
-| --- | --- |
-| `/` | Página inicial |
-| `/sobre` | Sobre o Canil Foster |
-| `/pastores` | Catálogo de pastores-alemães |
-| `/pastores/[slug]` | Perfil individual do pastor |
-| `/abrigo` | Abrigo e catálogo de adoção |
-| `/abrigo/[slug]` | Perfil individual do animal |
-| `/compromisso` | Compromisso Foster |
-| `/transparencia` | Transparência institucional |
-| `/contato` | Contato |
-| `/privacidade` | Política de privacidade |
+| Rota               | Página                       |
+| ------------------ | ---------------------------- |
+| `/`                | Página inicial               |
+| `/sobre`           | Sobre o Canil Foster         |
+| `/pastores`        | Catálogo de pastores-alemães |
+| `/pastores/[slug]` | Perfil individual do pastor  |
+| `/abrigo`          | Abrigo e catálogo de adoção  |
+| `/abrigo/[slug]`   | Perfil individual do animal  |
+| `/compromisso`     | Compromisso Foster           |
+| `/transparencia`   | Transparência institucional  |
+| `/contato`         | Contato                      |
+| `/privacidade`     | Política de privacidade      |
 
 ---
 
@@ -396,23 +396,23 @@ tons terrosos e uma tipografia elegante.
 
 ### Paleta de cores
 
-| Cor | HEX | Aplicação |
-| --- | --- | --- |
-| Forest Green | `#1B382F` | Identidade primária |
-| Moss Green | `#456354` | Identidade secundária |
-| Saddle Brown | `#A65D36` | Links e destaques |
-| Golden Tan | `#D5A66F` | Detalhes decorativos |
-| Warm Ivory | `#F8F5EF` | Fundo principal |
-| Soft White | `#FFFEFB` | Cards e superfícies |
-| Sage Mist | `#E4EBE4` | Fundos alternativos |
-| Charcoal | `#242B28` | Textos principais |
-| Stone Gray | `#59635E` | Textos secundários |
+| Cor          | HEX       | Aplicação             |
+| ------------ | --------- | --------------------- |
+| Forest Green | `#1B382F` | Identidade primária   |
+| Moss Green   | `#456354` | Identidade secundária |
+| Saddle Brown | `#A65D36` | Links e destaques     |
+| Golden Tan   | `#D5A66F` | Detalhes decorativos  |
+| Warm Ivory   | `#F8F5EF` | Fundo principal       |
+| Soft White   | `#FFFEFB` | Cards e superfícies   |
+| Sage Mist    | `#E4EBE4` | Fundos alternativos   |
+| Charcoal     | `#242B28` | Textos principais     |
+| Stone Gray   | `#59635E` | Textos secundários    |
 
 ### Tipografia
 
-| Fonte | Aplicação |
-| --- | --- |
-| [Lora](https://fonts.google.com/specimen/Lora) | Títulos, destaques e citações |
+| Fonte                                            | Aplicação                          |
+| ------------------------------------------------ | ---------------------------------- |
+| [Lora](https://fonts.google.com/specimen/Lora)   | Títulos, destaques e citações      |
 | [Inter](https://fonts.google.com/specimen/Inter) | Parágrafos, navegação e interfaces |
 
 ### Diretrizes visuais
@@ -439,16 +439,16 @@ tons terrosos e uma tipografia elegante.
 
 ### Nomenclatura
 
-| Elemento | Convenção | Exemplo |
-| --- | --- | --- |
-| Diretórios | kebab-case | `animal-gallery` |
-| Arquivos de componentes | kebab-case | `animal-card.tsx` |
-| Componentes React | PascalCase | `AnimalCard` |
-| Variáveis | camelCase | `availableAnimals` |
-| Funções | camelCase | `getAnimalBySlug` |
-| Constantes globais | UPPER_SNAKE_CASE | `WHATSAPP_NUMBER` |
-| Types e interfaces | PascalCase | `Animal` |
-| Hooks | camelCase | `useMobileMenu` |
+| Elemento                | Convenção        | Exemplo            |
+| ----------------------- | ---------------- | ------------------ |
+| Diretórios              | kebab-case       | `animal-gallery`   |
+| Arquivos de componentes | kebab-case       | `animal-card.tsx`  |
+| Componentes React       | PascalCase       | `AnimalCard`       |
+| Variáveis               | camelCase        | `availableAnimals` |
+| Funções                 | camelCase        | `getAnimalBySlug`  |
+| Constantes globais      | UPPER_SNAKE_CASE | `WHATSAPP_NUMBER`  |
+| Types e interfaces      | PascalCase       | `Animal`           |
+| Hooks                   | camelCase        | `useMobileMenu`    |
 
 ### Princípios de desenvolvimento
 
@@ -497,18 +497,18 @@ main
 
 ### Tipos de commit
 
-| Tipo | Finalidade |
-| --- | --- |
-| `feat` | Nova funcionalidade |
-| `fix` | Correção de problemas |
-| `docs` | Alterações na documentação |
-| `style` | Alterações de formatação do código |
-| `refactor` | Refatoração de código |
-| `perf` | Melhorias de performance |
-| `test` | Criação ou manutenção de testes |
-| `chore` | Manutenção e configuração do projeto |
-| `ci` | Integração contínua |
-| `build` | Alterações no processo de build e dependências |
+| Tipo       | Finalidade                                     |
+| ---------- | ---------------------------------------------- |
+| `feat`     | Nova funcionalidade                            |
+| `fix`      | Correção de problemas                          |
+| `docs`     | Alterações na documentação                     |
+| `style`    | Alterações de formatação do código             |
+| `refactor` | Refatoração de código                          |
+| `perf`     | Melhorias de performance                       |
+| `test`     | Criação ou manutenção de testes                |
+| `chore`    | Manutenção e configuração do projeto           |
+| `ci`       | Integração contínua                            |
+| `build`    | Alterações no processo de build e dependências |
 
 ### Exemplos
 
@@ -537,13 +537,13 @@ com uma metodologia incremental baseada em Kanban.
 
 ### Fluxo de trabalho
 
-| Status | Descrição |
-| --- | --- |
-| 📋 Backlog | Tarefas previstas |
-| 🎯 To Do | Tarefas prontas para desenvolvimento |
-| 🚧 In Progress | Tarefas em desenvolvimento |
-| 🔍 Review | Revisão de código e validação |
-| ✅ Done | Tarefas concluídas |
+| Status         | Descrição                            |
+| -------------- | ------------------------------------ |
+| 📋 Backlog     | Tarefas previstas                    |
+| 🎯 To Do       | Tarefas prontas para desenvolvimento |
+| 🚧 In Progress | Tarefas em desenvolvimento           |
+| 🔍 Review      | Revisão de código e validação        |
+| ✅ Done        | Tarefas concluídas                   |
 
 ### Links
 
@@ -557,20 +557,20 @@ com uma metodologia incremental baseada em Kanban.
 
 ### Fase 1 — MVP
 
-| Épico | Descrição | Issue |
-| --- | --- | --- |
-| EP01 | Configuração do projeto | [#3](https://github.com/viterrique/foster/issues/3) |
-| EP02 | Design System | [#6](https://github.com/viterrique/foster/issues/6) |
-| EP03 | Layout global | [#10](https://github.com/viterrique/foster/issues/10) |
-| EP04 | Página inicial | [#15](https://github.com/viterrique/foster/issues/15) |
-| EP05 | Catálogo de animais | [#19](https://github.com/viterrique/foster/issues/19) |
-| EP06 | Pastores-alemães | [#22](https://github.com/viterrique/foster/issues/22) |
-| EP07 | Abrigo | [#25](https://github.com/viterrique/foster/issues/25) |
-| EP08 | Páginas institucionais | [#29](https://github.com/viterrique/foster/issues/29) |
-| EP09 | Contato | [#32](https://github.com/viterrique/foster/issues/32) |
-| EP10 | SEO e acessibilidade | [#37](https://github.com/viterrique/foster/issues/37) |
-| EP11 | Testes e refinamentos | [#40](https://github.com/viterrique/foster/issues/40) |
-| EP12 | Deploy | [#43](https://github.com/viterrique/foster/issues/43) |
+| Épico | Descrição               | Issue                                                 |
+| ----- | ----------------------- | ----------------------------------------------------- |
+| EP01  | Configuração do projeto | [#3](https://github.com/viterrique/foster/issues/3)   |
+| EP02  | Design System           | [#6](https://github.com/viterrique/foster/issues/6)   |
+| EP03  | Layout global           | [#10](https://github.com/viterrique/foster/issues/10) |
+| EP04  | Página inicial          | [#15](https://github.com/viterrique/foster/issues/15) |
+| EP05  | Catálogo de animais     | [#19](https://github.com/viterrique/foster/issues/19) |
+| EP06  | Pastores-alemães        | [#22](https://github.com/viterrique/foster/issues/22) |
+| EP07  | Abrigo                  | [#25](https://github.com/viterrique/foster/issues/25) |
+| EP08  | Páginas institucionais  | [#29](https://github.com/viterrique/foster/issues/29) |
+| EP09  | Contato                 | [#32](https://github.com/viterrique/foster/issues/32) |
+| EP10  | SEO e acessibilidade    | [#37](https://github.com/viterrique/foster/issues/37) |
+| EP11  | Testes e refinamentos   | [#40](https://github.com/viterrique/foster/issues/40) |
+| EP12  | Deploy                  | [#43](https://github.com/viterrique/foster/issues/43) |
 
 ### Fase 2 — Evolução institucional
 
@@ -622,7 +622,7 @@ seguintes critérios aplicáveis:
 
 **Canil Foster**
 
-*Força para proteger. Sensibilidade para acolher.*
+_Força para proteger. Sensibilidade para acolher._
 
 🐾
 

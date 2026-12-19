@@ -53,6 +53,22 @@ export function MobileNavigation() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 64rem)");
+
+    function handleBreakpointChange(event: MediaQueryListEvent) {
+      if (event.matches) {
+        setIsOpen(false);
+      }
+    }
+
+    mediaQuery.addEventListener("change", handleBreakpointChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleBreakpointChange);
+    };
+  }, []);
+
   return (
     <>
       <button
@@ -68,6 +84,7 @@ export function MobileNavigation() {
       </button>
 
       <nav
+        ref={navigationRef}
         id={menuId}
         aria-label="Navegação principal"
         hidden={!isOpen}

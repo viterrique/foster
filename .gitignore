@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Environment template
+!.env.example
+
+# Additional build outputs
+/dist/
+
+# IDE
+.idea/

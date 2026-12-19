@@ -1,7 +1,4 @@
-import Link from "next/link";
-
 import { NavigationLink } from "@/components/layout/navigation-link";
-import { buttonVariants } from "@/components/ui/button";
 import { contactNavigation, mainNavigation } from "@/data/navigation";
 
 export function DesktopNavigation() {

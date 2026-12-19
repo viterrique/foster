@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
-import { buttonVariants } from "@/components/ui/button";
 import { contactNavigation, mainNavigation } from "@/data/navigation";
 import { NavigationLink } from "@/components/layout/navigation-link";
 
@@ -94,30 +92,21 @@ export function MobileNavigation() {
         <ul className="flex flex-col gap-1">
           {mainNavigation.map(({ label, href }) => (
             <li key={href}>
-              <NavigationLink
-                href={contactNavigation.href}
-                variant="contact"
-                onNavigate={closeMenu}
-                className="mt-6 w-full"
-              >
-                {contactNavigation.label}
+              <NavigationLink href={href} variant="mobile" onNavigate={closeMenu}>
+                {label}
               </NavigationLink>
             </li>
           ))}
         </ul>
 
-        <Link
+        <NavigationLink
           href={contactNavigation.href}
+          variant="contact"
           onNavigate={closeMenu}
-          className={buttonVariants({
-            variant: "primary",
-            size: "md",
-            fullWidth: true,
-            className: "mt-6",
-          })}
+          className="mt-6 w-full"
         >
           {contactNavigation.label}
-        </Link>
+        </NavigationLink>
       </nav>
     </>
   );

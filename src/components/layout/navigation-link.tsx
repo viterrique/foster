@@ -9,16 +9,16 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 const navigationLinkVariants = cva(
-  "items-center text-base font-medium transition-colors duration-200 ease-foster",
+  "items-center text-base transition-colors duration-200 ease-foster",
   {
     variants: {
       variant: {
-        desktop: ["inline-flex min-h-11", "text-forest hover:text-saddle-dark"],
+        desktop: ["inline-flex min-h-11", "font-medium text-forest hover:text-saddle-dark"],
 
         mobile: [
           "flex min-h-12 rounded-button px-3",
           "border-l-2 border-transparent",
-          "text-forest hover:bg-sage",
+          "font-medium text-forest hover:bg-sage",
         ],
 
         contact: buttonVariants({

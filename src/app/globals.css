@@ -1,1 +1,148 @@
 @import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-forest: #1b382f;
+  --color-moss: #456354;
+  --color-saddle: #a65d36;
+  --color-golden: #d5a66f;
+
+  /* Neutral colors */
+  --color-ivory: #f8f5ef;
+  --color-soft-white: #fffefb;
+  --color-sage: #e4ebe4;
+  --color-charcoal: #242b28;
+  --color-stone-gray: #59635e;
+
+  /* Typography */
+  --text-display: clamp(2.625rem, 2rem + 3vw, 4.5rem);
+  --text-display--line-height: 1.1;
+
+  --text-h2: clamp(2.125rem, 1.8rem + 1.4vw, 3rem);
+  --text-h2--line-height: 1.2;
+
+  --text-h3: clamp(1.625rem, 1.5rem + 0.6vw, 2rem);
+  --text-h3--line-height: 1.3;
+
+  --text-h4: clamp(1.375rem, 1.33rem + 0.2vw, 1.5rem);
+  --text-h4--line-height: 1.3;
+
+  --text-quote: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-quote--line-height: 1.5;
+
+  --text-lead: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+
+  /* Layout */
+  --container-content: 80rem;
+  --container-reading: 65ch;
+
+  /* Spacing */
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-card-gap: clamp(1rem, 2.5vw, 2rem);
+
+  /* Border radius */
+  --radius-button: 0.5rem;
+  --radius-card: 1rem;
+  --radius-image: 1rem;
+  --radius-panel: 1.5rem;
+
+  /* Shadows */
+  --shadow-card: 0 4px 16px rgb(27 56 47 / 0.06);
+  --shadow-card-hover: 0 8px 24px rgb(27 56 47 / 0.12);
+  --shadow-header: 0 2px 12px rgb(27 56 47 / 0.06);
+
+  /* Motion */
+  --ease-foster: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  /* Font families */
+  --font-heading: var(--font-lora);
+  --font-body: var(--font-inter);
+
+  /* Semantic colors */
+  --color-primary: var(--color-forest);
+  --color-secondary: var(--color-moss);
+  --color-accent: var(--color-saddle);
+
+  --color-background: var(--color-ivory);
+  --color-surface: var(--color-soft-white);
+
+  --color-heading: var(--color-forest);
+  --color-foreground: var(--color-charcoal);
+  --color-muted: var(--color-stone-gray);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-body text-body text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-semibold text-heading;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-display font-bold;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  h4 {
+    @apply text-h4;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-forest text-ivory;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-saddle;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -6,48 +6,48 @@ import { cn } from "@/lib/cn";
 export const buttonVariants = cva(
   [
     "inline-flex items-center justify-center gap-2",
-    "rounded-button border border-transparent",
+    "rounded-button border",
     "font-body font-semibold",
     "text-center",
     "transition-colors duration-200 ease-foster",
     "focus-visible:outline-2 focus-visible:outline-offset-4",
-    "disabled:pointer-events-none disabled:opacity-50",
+    "disabled:opacity-50",
     "[&_svg]:shrink-0",
   ],
   {
     variants: {
       variant: {
         primary: [
-          "bg-primary text-surface",
-          "hover:bg-secondary",
+          "border-transparent bg-primary text-surface",
+          "not-disabled:hover:bg-secondary",
           "active:bg-forest",
           "focus-visible:outline-forest",
         ],
 
         secondary: [
           "border-primary bg-transparent text-primary",
-          "hover:bg-primary hover:text-surface",
+          "not-disabled:hover:bg-primary not-disabled:hover:text-surface",
           "active:bg-secondary",
           "focus-visible:outline-forest",
         ],
 
         accent: [
-          "bg-accent text-surface",
-          "hover:bg-saddle-dark",
+          "border-transparent bg-accent text-surface",
+          "not-disabled:hover:bg-saddle-dark",
           "active:bg-saddle-darker",
           "focus-visible:outline-saddle",
         ],
 
         golden: [
-          "bg-golden text-forest",
-          "hover:bg-ivory",
+          "border-transparent bg-golden text-forest",
+          "not-disabled:hover:bg-ivory",
           "active:bg-sage",
           "focus-visible:outline-ivory",
         ],
 
         outlineLight: [
           "border-ivory bg-transparent text-ivory",
-          "hover:bg-ivory hover:text-forest",
+          "not-disabled:hover:bg-ivory not-disabled:hover:text-forest",
           "active:bg-sage",
           "focus-visible:outline-ivory",
         ],

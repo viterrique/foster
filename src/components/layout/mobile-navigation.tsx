@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { contactNavigation, mainNavigation } from "@/data/navigation";
+import { NavigationLink } from "@/components/layout/navigation-link";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -93,13 +94,14 @@ export function MobileNavigation() {
         <ul className="flex flex-col gap-1">
           {mainNavigation.map(({ label, href }) => (
             <li key={href}>
-              <Link
-                href={href}
+              <NavigationLink
+                href={contactNavigation.href}
+                variant="contact"
                 onNavigate={closeMenu}
-                className="flex min-h-12 items-center rounded-button px-3 text-base font-medium text-forest transition-colors duration-200 ease-foster hover:bg-sage"
+                className="mt-6 w-full"
               >
-                {label}
-              </Link>
+                {contactNavigation.label}
+              </NavigationLink>
             </li>
           ))}
         </ul>

@@ -4,14 +4,35 @@ import type { Animal } from "@/types/animal";
 
 export type AnimalGridProps = {
   animals: readonly Animal[];
+  mobileLayout?: "grid" | "horizontal";
   className?: string;
 };
 
-export function AnimalGrid({ animals, className }: AnimalGridProps) {
+export function AnimalGrid({ animals, mobileLayout = "grid", className }: AnimalGridProps) {
+  const isHorizontal = mobileLayout === "horizontal" && animals.length > 1;
+
   return (
-    <ul className={cn("grid grid-cols-1 gap-card-gap", "md:grid-cols-2 lg:grid-cols-3", className)}>
+    <ul
+      className={cn(
+        "grid gap-card-gap",
+        "md:grid-cols-2 lg:grid-cols-3",
+        isHorizontal
+          ? [
+              "max-md:grid-flow-col",
+              "max-md:auto-cols-[min(88%,22rem)]",
+              "max-md:overflow-x-auto",
+              "max-md:snap-x max-md:snap-mandatory",
+              "max-md:[&:has(:focus-visible)>li:not(:focus-within)]:snap-align-none",
+              "max-md:scroll-px-gutter",
+              "max-md:-mx-gutter max-md:px-gutter",
+              "max-md:py-6",
+            ]
+          : "grid-cols-1",
+        className,
+      )}
+    >
       {animals.map((animal) => (
-        <li key={animal.id} className="min-w-0">
+        <li key={animal.id} className={cn("min-w-0", isHorizontal && "max-md:snap-start")}>
           <AnimalCard animal={animal} />
         </li>
       ))}

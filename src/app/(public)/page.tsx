@@ -5,11 +5,12 @@ import { Mission } from "@/components/home/mission";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { animals } from "@/data/animals";
-import { getFeaturedAnimals } from "@/lib/animals";
+import { getCatalogAnimals } from "@/lib/animals";
 
 export default function Home() {
-  const featuredShepherds = getFeaturedAnimals(animals, "sale");
-  const featuredShelterAnimals = getFeaturedAnimals(animals, "adoption");
+  const shepherds = getCatalogAnimals(animals, "sale");
+
+  const shelterAnimals = getCatalogAnimals(animals, "adoption");
 
   return (
     <main>
@@ -26,11 +27,7 @@ export default function Home() {
             align="center"
           />
 
-          <AnimalGrid
-            animals={featuredShepherds}
-            mobileLayout="horizontal"
-            className="mt-6 md:mt-12"
-          />
+          <AnimalGrid animals={shepherds} mobileLayout="horizontal" className="mt-6 md:mt-12" />
         </Container>
       </section>
 
@@ -44,7 +41,7 @@ export default function Home() {
           />
 
           <AnimalGrid
-            animals={featuredShelterAnimals}
+            animals={shelterAnimals}
             mobileLayout="horizontal"
             className="mt-6 md:mt-12"
           />

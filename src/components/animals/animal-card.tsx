@@ -10,6 +10,7 @@ import {
 } from "@/lib/animal-formatters";
 import { cn } from "@/lib/cn";
 import type { Animal } from "@/types/animal";
+import { AnimalStatusBadge } from "@/components/animals/animal-status-badge";
 
 export type AnimalCardProps = {
   animal: Animal;
@@ -17,7 +18,7 @@ export type AnimalCardProps = {
 };
 
 export function AnimalCard({ animal, className }: AnimalCardProps) {
-  const { name, slug, purpose, images, sex, personality } = animal;
+  const { name, slug, purpose, images, sex, personality, status } = animal;
 
   const cover = images[0];
 
@@ -57,7 +58,7 @@ export function AnimalCard({ animal, className }: AnimalCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        {/* CF-053 — Indicador de disponibilidade */}
+        <AnimalStatusBadge status={status} className="mb-3" />
 
         <h3>{name}</h3>
 

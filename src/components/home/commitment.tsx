@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/config/routes";
 import { commitmentSteps } from "@/data/commitment";
 import { cn } from "@/lib/cn";
+import { ResponsibleReturn } from "@/components/home/responsible-return";
 
 export function Commitment() {
   return (
@@ -74,7 +75,7 @@ export function Commitment() {
           </Link>
         </div>
 
-        {/* CF-040 — Bloco de devolução responsável */}
+        <ResponsibleReturn className="mt-16 lg:mt-20" />
       </Container>
     </section>
   );

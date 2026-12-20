@@ -24,6 +24,8 @@ export function FeaturedAnimals({ purpose }: FeaturedAnimalsProps) {
 
   const { headingId, eyebrow, title, description, action } = featuredAnimalsContent[purpose];
 
+  const hasOddCount = featuredAnimals.length % 2 !== 0;
+
   return (
     <section
       aria-labelledby={headingId}
@@ -38,7 +40,18 @@ export function FeaturedAnimals({ purpose }: FeaturedAnimalsProps) {
           align="center"
         />
 
-        <AnimalGrid animals={featuredAnimals} mobileLayout="horizontal" className="mt-6 md:mt-12" />
+        <AnimalGrid
+          animals={featuredAnimals}
+          mobileLayout="horizontal"
+          className={cn(
+            "mt-6 md:mt-12",
+            hasOddCount && [
+              "md:max-lg:grid-cols-4",
+              "md:max-lg:[&>li]:col-span-2",
+              "md:max-lg:[&>li:last-child]:col-start-2",
+            ],
+          )}
+        />
 
         <div className="mt-4 flex justify-center md:mt-10">
           <Link

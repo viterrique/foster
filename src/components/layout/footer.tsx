@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HeartHandshake } from "lucide-react";
 
 import { FooterLinks } from "@/components/layout/footer-links";
+import { FooterSection } from "@/components/layout/footer-section";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -12,8 +13,8 @@ export function Footer() {
   return (
     <footer className="bg-forest text-ivory">
       <Container>
-        <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-2 md:py-16 lg:grid-cols-4">
-          <div className="flex flex-col items-center gap-5 text-center md:items-start md:text-left">
+        <div className="grid grid-cols-1 gap-0 pt-12 md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-4">
+          <div className="flex flex-col items-center gap-5 pb-10 text-center md:items-start md:pb-0 md:text-left">
             <Link
               href="/"
               aria-label="Canil Foster — Página inicial"
@@ -27,23 +28,19 @@ export function Footer() {
             </p>
           </div>
 
-          <nav aria-labelledby="footer-navigation-title">
-            <h2 id="footer-navigation-title" className="mb-4 text-lg font-semibold text-ivory">
-              Navegação
-            </h2>
-
-            <FooterLinks links={footerNavigation} />
+          <nav aria-label="Navegação do rodapé">
+            <FooterSection title="Navegação">
+              <FooterLinks links={footerNavigation} />
+            </FooterSection>
           </nav>
 
-          <nav aria-labelledby="footer-institutional-title">
-            <h2 id="footer-institutional-title" className="mb-4 text-lg font-semibold text-ivory">
-              Institucional
-            </h2>
-
-            <FooterLinks links={institutionalNavigation} />
+          <nav aria-label="Institucional">
+            <FooterSection title="Institucional">
+              <FooterLinks links={institutionalNavigation} />
+            </FooterSection>
           </nav>
 
-          <div>
+          <div className="hidden md:block">
             <h2 className="text-lg font-semibold text-ivory">Contato</h2>
           </div>
         </div>

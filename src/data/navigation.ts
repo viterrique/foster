@@ -30,7 +30,7 @@ export const mainNavigation = [
 
 export const contactNavigation = {
   label: "Fale conosco",
-  href: routes.contact,
+  href: routes.homeContact,
 } as const satisfies NavigationItem;
 
 export const footerNavigation = mainNavigation.filter(({ href }) => href !== routes.commitment);

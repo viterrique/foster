@@ -1,6 +1,6 @@
 import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
 
-import { contactInfo, socialNetworks } from "@/data/contact";
+import { contactInfo, socialNetworks, contactLinks } from "@/data/contact";
 
 const footerContactLinkStyles =
   "inline-flex min-h-11 max-w-full items-center gap-3 text-base text-sage transition-colors duration-200 ease-foster hover:text-golden hover:underline hover:underline-offset-4 focus-visible:outline-ivory";
@@ -28,10 +28,10 @@ export function FooterContact() {
       {hasContact && (
         <address className="not-italic">
           <ul>
-            {whatsapp && (
+            {contactLinks.whatsapp && (
               <li>
                 <a
-                  href={`https://wa.me/${whatsapp}`}
+                  href={contactLinks.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={footerContactLinkStyles}
@@ -46,9 +46,9 @@ export function FooterContact() {
               </li>
             )}
 
-            {email && (
+            {contactLinks.email && (
               <li>
-                <a href={`mailto:${email}`} className={footerContactLinkStyles}>
+                <a href={contactLinks.email} className={footerContactLinkStyles}>
                   <Mail size={20} aria-hidden="true" className="shrink-0 text-golden" />
 
                   <span className="min-w-0 wrap-anywhere">{email}</span>

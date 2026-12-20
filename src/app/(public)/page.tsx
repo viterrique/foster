@@ -1,5 +1,6 @@
 import { About } from "@/components/home/about";
 import { Commitment } from "@/components/home/commitment";
+import { ContactCTA } from "@/components/home/contact-cta";
 import { FacilitiesGallery } from "@/components/home/facilities-gallery";
 import { FeaturedAnimals } from "@/components/home/featured-animals";
 import { Hero } from "@/components/home/hero";
@@ -17,6 +18,7 @@ export default function Home() {
       <Sustainability />
       <Commitment />
       <FacilitiesGallery />
+      <ContactCTA />
     </main>
   );
 }

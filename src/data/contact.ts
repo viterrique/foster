@@ -16,3 +16,11 @@ export const contactInfo: ContactInfo = {
 };
 
 export const socialNetworks: readonly SocialNetwork[] = [];
+
+export const contactLinks = {
+  whatsapp: contactInfo.whatsapp ? `https://wa.me/${contactInfo.whatsapp}` : null,
+
+  email: contactInfo.email ? `mailto:${contactInfo.email}` : null,
+} as const;
+
+export const hasDirectContact = Boolean(contactLinks.whatsapp || contactLinks.email);

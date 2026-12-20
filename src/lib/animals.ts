@@ -65,3 +65,29 @@ export function getFeaturedAnimals(
     featured: true,
   }).slice(0, limit);
 }
+
+export function getAnimalBySlug(animals: readonly Animal[], slug: string): Animal | undefined {
+  return animals.find((animal) => animal.slug === slug);
+}
+
+export function getPublicAnimalBySlug(
+  animals: readonly Animal[],
+  slug: string,
+  purpose: AnimalPurpose,
+): Animal | undefined {
+  const animal = getAnimalBySlug(animals, slug);
+
+  if (!animal) {
+    return undefined;
+  }
+
+  if (animal.purpose !== purpose) {
+    return undefined;
+  }
+
+  if (!isPublicAnimal(animal)) {
+    return undefined;
+  }
+
+  return animal;
+}

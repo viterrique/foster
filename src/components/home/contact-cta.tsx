@@ -7,10 +7,13 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { contactLinks, hasDirectContact } from "@/data/contact";
 import { cn } from "@/lib/cn";
 
+const contactQuestion =
+  "Quer conhecer nossos pastores, adotar um amigo ou saber mais sobre as iniciativas do Foster?";
+
 export function ContactCTA() {
   const description = hasDirectContact
-    ? "Quer conhecer nossos pastores, adotar um amigo ou saber mais sobre o Foster? Estamos aqui para conversar com você."
-    : "Estamos preparando nossos canais oficiais de atendimento para conversar com você sobre nossos pastores, adoções e iniciativas de acolhimento.";
+    ? `${contactQuestion} Estamos aqui para conversar com você.`
+    : contactQuestion;
 
   return (
     <section id="contato" aria-labelledby="contact-title" className="bg-background py-section">

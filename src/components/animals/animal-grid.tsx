@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { AnimalCard } from "@/components/animals/animal-card";
 import { cn } from "@/lib/cn";
 import type { Animal } from "@/types/animal";
@@ -5,10 +7,20 @@ import type { Animal } from "@/types/animal";
 export type AnimalGridProps = {
   animals: readonly Animal[];
   mobileLayout?: "grid" | "horizontal";
+  emptyState?: ReactNode;
   className?: string;
 };
 
-export function AnimalGrid({ animals, mobileLayout = "grid", className }: AnimalGridProps) {
+export function AnimalGrid({
+  animals,
+  mobileLayout = "grid",
+  emptyState,
+  className,
+}: AnimalGridProps) {
+  if (animals.length === 0) {
+    return emptyState ? <div className={className}>{emptyState}</div> : null;
+  }
+
   const isHorizontal = mobileLayout === "horizontal" && animals.length > 1;
 
   return (
@@ -22,10 +34,10 @@ export function AnimalGrid({ animals, mobileLayout = "grid", className }: Animal
               "max-md:auto-cols-[min(88%,22rem)]",
               "max-md:overflow-x-auto",
               "max-md:snap-x max-md:snap-mandatory",
-              "max-md:[&:has(:focus-visible)>li:not(:focus-within)]:snap-align-none",
               "max-md:scroll-px-gutter",
               "max-md:-mx-gutter max-md:px-gutter",
               "max-md:py-6",
+              "max-md:[&:has(:focus-visible)>li:not(:focus-within)]:snap-align-none",
             ]
           : "grid-cols-1",
         className,

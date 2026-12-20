@@ -13,7 +13,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate flex items-end overflow-hidden bg-forest lg:min-h-[44rem] lg:items-center"
     >
-      <div className="absolute inset-x-0 top-0 -z-20 h-[22rem] lg:h-full">
+      <div className="absolute inset-x-0 top-0 -z-20 h-[22rem] md:h-[40vw] lg:h-full">
         <Image
           src="/images/home/hero.webp"
           alt=""
@@ -27,10 +27,10 @@ export function Hero() {
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-[8rem] to-forest to-[16rem] lg:bg-linear-to-r lg:from-forest/95 lg:from-0% lg:via-forest/85 lg:via-[52%] lg:to-transparent lg:to-[76%]"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-[8rem] to-forest to-[16rem] md:from-[25vw] md:to-[38vw] lg:bg-linear-to-r lg:from-forest/95 lg:from-0% lg:via-forest/85 lg:via-[52%] lg:to-transparent lg:to-[76%]"
       />
 
-      <Container className="pt-64 pb-12 lg:py-20">
+      <Container className="pt-64 pb-12 md:pt-[38vw] lg:py-20">
         <div className="max-w-3xl lg:max-w-[min(53vw,48rem)]">
           <p className="text-small font-semibold tracking-[0.2em] text-golden uppercase">
             Canil Foster

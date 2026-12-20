@@ -11,25 +11,27 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[42rem] items-end overflow-hidden bg-forest lg:min-h-[44rem] lg:items-center"
+      className="relative isolate flex items-end overflow-hidden bg-forest lg:min-h-[44rem] lg:items-center"
     >
-      <Image
-        src="/images/home/hero.webp"
-        alt=""
-        fill
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-        className="-z-20 object-cover object-[70%_center] lg:object-center"
-      />
+      <div className="absolute inset-x-0 top-0 -z-20 h-[22rem] lg:h-full">
+        <Image
+          src="/images/home/hero.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="object-cover object-[79%_top] lg:object-top"
+        />
+      </div>
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-t from-forest via-forest/85 to-forest/10 lg:bg-linear-to-r lg:from-forest/95 lg:via-forest/75 lg:to-transparent"
+        className="absolute inset-0 -z-10 bg-linear-to-b from-transparent from-[8rem] to-forest to-[16rem] lg:bg-linear-to-r lg:from-forest/95 lg:from-0% lg:via-forest/85 lg:via-[52%] lg:to-transparent lg:to-[76%]"
       />
 
-      <Container className="py-12 lg:py-20">
-        <div className="max-w-3xl">
+      <Container className="pt-64 pb-12 lg:py-20">
+        <div className="max-w-3xl lg:max-w-[min(53vw,48rem)]">
           <p className="text-small font-semibold tracking-[0.2em] text-golden uppercase">
             Canil Foster
           </p>

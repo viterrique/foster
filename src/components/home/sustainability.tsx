@@ -35,7 +35,7 @@ export function Sustainability() {
               />
 
               <div>
-                <h3 className="text-h4 text-ivory">{title}</h3>
+                <h3 className="text-h4 text-ivory lg:min-h-[2lh]">{title}</h3>
 
                 <p className="mt-3 text-body text-sage">{description}</p>
               </div>

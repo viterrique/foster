@@ -3,6 +3,7 @@ import { HeartHandshake } from "lucide-react";
 
 import { FooterLinks } from "@/components/layout/footer-links";
 import { FooterSection } from "@/components/layout/footer-section";
+import { FooterContact } from "@/components/layout/footer-contact";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -40,8 +41,10 @@ export function Footer() {
             </FooterSection>
           </nav>
 
-          <div className="hidden md:block">
-            <h2 className="text-lg font-semibold text-ivory">Contato</h2>
+          <div>
+            <FooterSection title="Contato">
+              <FooterContact />
+            </FooterSection>
           </div>
         </div>
 

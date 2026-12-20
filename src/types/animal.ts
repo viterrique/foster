@@ -34,12 +34,32 @@ export type AnimalBase = {
 
   description: string;
   personality?: readonly string[];
+  specialNeeds?: readonly string[];
+  training?: string;
 
   images: readonly AnimalImage[];
 
   featured: boolean;
 };
 
-export type Animal = AnimalBase & {
-  status: AnimalStatus;
+export type SaleAnimal = AnimalBase & {
+  purpose: "sale";
+  status: SaleAnimalStatus;
+
+  species: "dog";
+  breed: "Pastor-alemão";
+
+  lineage?: string;
 };
+
+export type AdoptionAnimal = AnimalBase & {
+  purpose: "adoption";
+  status: AdoptionAnimalStatus;
+
+  rescueStory?: string;
+  adoptionRequirements?: readonly string[];
+};
+
+export type Animal = SaleAnimal | AdoptionAnimal;
+
+export type AnimalPurpose = Animal["purpose"];

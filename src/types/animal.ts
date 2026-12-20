@@ -4,6 +4,15 @@ export type AnimalSex = "male" | "female" | "unknown";
 
 export type AnimalSize = "small" | "medium" | "large" | "giant";
 
+export type AnimalStatus =
+  "assessment" | "recovering" | "available" | "reserved" | "sold" | "adopted" | "unavailable";
+
+export type SharedAnimalStatus = Exclude<AnimalStatus, "sold" | "adopted">;
+
+export type SaleAnimalStatus = SharedAnimalStatus | "sold";
+
+export type AdoptionAnimalStatus = SharedAnimalStatus | "adopted";
+
 export type AnimalImage = {
   src: string;
   alt: string;
@@ -31,4 +40,6 @@ export type AnimalBase = {
   featured: boolean;
 };
 
-export type Animal = AnimalBase;
+export type Animal = AnimalBase & {
+  status: AnimalStatus;
+};

@@ -7,6 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { routes, type AppRoute } from "@/config/routes";
 
 const navigationLinkVariants = cva(
   "items-center text-base transition-colors duration-200 ease-foster",
@@ -60,7 +61,7 @@ const navigationLinkVariants = cva(
 
 export type NavigationLinkProps = Pick<VariantProps<typeof navigationLinkVariants>, "variant"> &
   Pick<ComponentProps<typeof Link>, "onNavigate" | "children" | "className"> & {
-    href: string;
+    href: AppRoute;
   };
 
 export function NavigationLink({
@@ -74,7 +75,7 @@ export function NavigationLink({
 
   const isCurrentPage = pathname === href;
 
-  const isActive = isCurrentPage || (href !== "/" && pathname.startsWith(`${href}/`));
+  const isActive = isCurrentPage || (href !== routes.home && pathname.startsWith(`${href}/`));
 
   return (
     <Link

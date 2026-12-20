@@ -1,0 +1,23 @@
+const paths = {
+  home: "/",
+  about: "/sobre",
+  shepherds: "/pastores",
+  shelter: "/abrigo",
+  commitment: "/compromisso",
+  transparency: "/transparencia",
+  contact: "/contato",
+  privacy: "/privacidade",
+} as const;
+
+export const routes = {
+  ...paths,
+  animalReturn: `${paths.commitment}#devolucao`,
+} as const;
+
+export type AppRoute = (typeof routes)[keyof typeof routes];
+
+export const routeBuilders = {
+  shepherd: (slug: string) => `${paths.shepherds}/${encodeURIComponent(slug)}`,
+
+  shelterAnimal: (slug: string) => `${paths.shelter}/${encodeURIComponent(slug)}`,
+} as const;

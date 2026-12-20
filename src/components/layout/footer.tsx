@@ -9,6 +9,7 @@ import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
 import { footerNavigation, institutionalNavigation, returnNavigation } from "@/data/navigation";
 import { cn } from "@/lib/cn";
+import { routes } from "@/config/routes";
 
 export function Footer() {
   return (
@@ -17,7 +18,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-0 pt-12 md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-4">
           <div className="flex flex-col items-center gap-5 pb-10 text-center md:items-start md:pb-0 md:text-left">
             <Link
-              href="/"
+              href={routes.home}
               aria-label="Canil Foster — Página inicial"
               className="inline-flex focus-visible:outline-ivory"
             >

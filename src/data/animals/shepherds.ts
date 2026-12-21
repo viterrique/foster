@@ -124,7 +124,12 @@ export const shepherds = [
 
     personality: ["Tranquila", "Companheira", "Atenta"],
 
-    images: [],
+    images: [
+      {
+        src: "/images/animals/animal-004/cover.webp",
+        alt: "Freya, pastor-alemão de pelagem preta e dourada, sentada no gramado com a cabeça levemente inclinada.",
+      },
+    ],
 
     featured: false,
   },
@@ -151,7 +156,12 @@ export const shepherds = [
     training: "Obediência intermediária",
     lineage: "Linhagem de trabalho",
 
-    images: [],
+    images: [
+      {
+        src: "/images/animals/animal-005/cover.webp",
+        alt: "Odin, pastor-alemão de pelagem predominantemente preta, sentado no gramado com postura ereta e olhar atento.",
+      },
+    ],
 
     featured: false,
   },

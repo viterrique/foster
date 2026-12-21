@@ -28,7 +28,7 @@ export function ShepherdsHero() {
 
           <div className="mt-8">
             <Link
-              href={routes.shepherdsBreed}
+              href={routes.shepherdsCatalog}
               className={cn(
                 buttonVariants({
                   variant: "primary",
@@ -37,7 +37,7 @@ export function ShepherdsHero() {
                 "w-full sm:w-auto",
               )}
             >
-              Conheça a raça
+              Conheça nossos pastores
               <ArrowDown size={20} aria-hidden="true" />
             </Link>
           </div>

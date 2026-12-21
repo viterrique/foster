@@ -13,6 +13,7 @@ export const routes = {
   ...paths,
   animalReturn: `${paths.commitment}#devolucao`,
   homeContact: `${paths.home}#contato`,
+  shepherdsBreed: `${paths.shepherds}#sobre-a-raca`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

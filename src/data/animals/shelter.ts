@@ -131,7 +131,12 @@ export const shelterAnimals = [
       "Espaço adequado para um cão de grande porte",
     ],
 
-    images: [],
+    images: [
+      {
+        src: "/images/animals/animal-010/cover.webp",
+        alt: "Max, pastor-alemão adulto de pelagem preta e caramelo, descansando sobre o gramado.",
+      },
+    ],
 
     featured: false,
   },
@@ -155,7 +160,12 @@ export const shelterAnimals = [
 
     personality: ["Afetuosa", "Tranquila"],
 
-    images: [],
+    images: [
+      {
+        src: "/images/animals/animal-011/cover.webp",
+        alt: "Amora, gata de pelagem preta e olhos amarelo-esverdeados, sentada sobre o gramado.",
+      },
+    ],
 
     featured: false,
   },

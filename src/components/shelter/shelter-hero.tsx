@@ -27,7 +27,7 @@ export function ShelterHero() {
 
           <div className="mt-8">
             <Link
-              href={routes.shelterMission}
+              href={routes.shelterCatalog}
               className={cn(
                 buttonVariants({
                   variant: "primary",
@@ -36,7 +36,7 @@ export function ShelterHero() {
                 "w-full sm:w-auto",
               )}
             >
-              Conheça nossa missão
+              Conheça nossos animais
               <ArrowDown size={20} aria-hidden="true" />
             </Link>
           </div>

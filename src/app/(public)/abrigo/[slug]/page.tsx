@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { AnimalProfile } from "@/components/animals/animal-profile";
+import { AnimalInterest } from "@/components/animals/animal-interest";
 import { routes } from "@/config/routes";
 import { animals } from "@/data/animals";
 import { getCatalogAnimals, getPublicAnimalBySlug } from "@/lib/animals";
@@ -50,6 +51,7 @@ export default async function AdoptionProfilePage({ params }: PageProps<"/abrigo
         animal={animal}
         backHref={routes.shelterCatalog}
         backLabel="Voltar ao catálogo de adoção"
+        actions={<AnimalInterest animal={animal} />}
       />
     </main>
   );

@@ -49,7 +49,7 @@ export default async function AdoptionProfilePage({ params }: PageProps<"/abrigo
       <AnimalProfile
         animal={animal}
         backHref={routes.shelterCatalog}
-        backLabel="Voltar para os animais"
+        backLabel="Voltar ao catálogo de adoção"
       />
     </main>
   );

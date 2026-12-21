@@ -93,7 +93,16 @@ export function AnimalDetails({ animal, className }: AnimalDetailsProps) {
         <div className="space-y-2">
           <h1 className="text-heading">{animal.name}</h1>
 
-          <p className="text-lg font-medium text-moss">{getAnimalTypeLabel(animal)}</p>
+          <p className="text-lg font-medium text-moss">
+            {getAnimalTypeLabel(animal)}
+
+            {animal.purpose === "adoption" && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>Adoção responsável</span>
+              </>
+            )}
+          </p>
         </div>
 
         <p className="text-body leading-relaxed text-charcoal">{animal.description}</p>

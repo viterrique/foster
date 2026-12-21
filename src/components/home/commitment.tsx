@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/config/routes";
 import { commitmentSteps } from "@/data/commitment";
 import { cn } from "@/lib/cn";
-import { ResponsibleReturn } from "@/components/home/responsible-return";
+import { ResponsibleReturn } from "@/components/shared/responsible-return";
 
 export function Commitment() {
   return (

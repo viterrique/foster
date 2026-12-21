@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { AcquisitionProcess } from "@/components/shepherds/acquisition-process";
 import { BreedOverview } from "@/components/shepherds/breed-overview";
 import { ResponsibleBreeding } from "@/components/shepherds/responsible-breeding";
 import { ShepherdsCatalog } from "@/components/shepherds/shepherds-catalog";
@@ -18,6 +19,7 @@ export default function ShepherdsPage() {
       <BreedOverview />
       <ResponsibleBreeding />
       <ShepherdsCatalog />
+      <AcquisitionProcess />
     </main>
   );
 }

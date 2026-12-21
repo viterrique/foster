@@ -7,9 +7,10 @@ import { cn } from "@/lib/cn";
 
 export type ResponsibleReturnProps = {
   className?: string;
+  showAction?: boolean;
 };
 
-export function ResponsibleReturn({ className }: ResponsibleReturnProps) {
+export function ResponsibleReturn({ className, showAction = true }: ResponsibleReturnProps) {
   return (
     <section
       aria-labelledby="responsible-return-title"
@@ -35,23 +36,28 @@ export function ResponsibleReturn({ className }: ResponsibleReturnProps) {
             venda ou adoção, estaremos aqui para ajudar.
           </p>
 
-          <p className="mt-4 text-body font-semibold text-forest">
-            Converse conosco. Juntos, encontraremos a melhor forma de recebê-lo de volta.
-          </p>
+          {showAction && (
+            <p className="mt-4 text-body font-semibold text-forest">
+              Converse conosco. Juntos, encontraremos a melhor forma de recebê-lo de volta.
+            </p>
+          )}
 
-          <Link
-            href={returnNavigation.href}
-            className={cn(
-              buttonVariants({
-                variant: "primary",
-                size: "md",
-              }),
-              "mt-8 w-full sm:w-auto",
-            )}
-          >
-            {returnNavigation.label}
-            <ArrowRight size={20} aria-hidden="true" />
-          </Link>
+          {showAction && (
+            <Link
+              href={returnNavigation.href}
+              className={cn(
+                buttonVariants({
+                  variant: "primary",
+                  size: "md",
+                }),
+                "mt-8 w-full sm:w-auto",
+              )}
+            >
+              {returnNavigation.label}
+
+              <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </section>

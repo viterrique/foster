@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Criação especializada de pastores-alemães para proteção e guarda pessoal, acolhimento e adoção responsável de animais.",
   icons: {
     icon: "/brand/logo-symbol.svg",
-  }
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -9,27 +9,20 @@ import { cn } from "@/lib/cn";
 
 export function ShepherdsHero() {
   return (
-    <section
-      aria-labelledby="shepherds-hero-title"
-      className="bg-ivory py-section"
-    >
+    <section aria-labelledby="shepherds-hero-title" className="bg-ivory py-section">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="min-w-0">
           <p className="text-small font-semibold tracking-widest text-saddle-dark uppercase">
             Nossa criação
           </p>
 
-          <h1
-            id="shepherds-hero-title"
-            className="mt-4 text-heading"
-          >
+          <h1 id="shepherds-hero-title" className="mt-4 text-heading">
             Pastores-alemães
           </h1>
 
           <p className="mt-6 max-w-reading text-lead text-muted">
-            Inteligência, lealdade e equilíbrio. Conheça nossos
-            pastores-alemães e a dedicação por trás de uma criação
-            responsável, voltada à proteção, à guarda pessoal e ao
+            Inteligência, lealdade e equilíbrio. Conheça nossos pastores-alemães e a dedicação por
+            trás de uma criação responsável, voltada à proteção, à guarda pessoal e ao
             companheirismo.
           </p>
 

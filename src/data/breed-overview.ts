@@ -1,10 +1,4 @@
-import {
-  Brain,
-  Footprints,
-  HeartHandshake,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+import { Brain, Footprints, HeartHandshake, UsersRound, type LucideIcon } from "lucide-react";
 
 type BreedOverviewItem = {
   id: string;

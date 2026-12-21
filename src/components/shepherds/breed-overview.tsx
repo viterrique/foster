@@ -19,31 +19,25 @@ export function BreedOverview() {
         />
 
         <ul className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {breedOverviewItems.map(
-            ({ id, title, description, icon: Icon }) => (
-              <li
-                key={id}
-                className="flex items-start gap-4 md:flex-col md:items-center md:text-center"
-              >
-                <Icon
-                  size={40}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className="shrink-0 text-forest"
-                />
+          {breedOverviewItems.map(({ id, title, description, icon: Icon }) => (
+            <li
+              key={id}
+              className="flex items-start gap-4 md:flex-col md:items-center md:text-center"
+            >
+              <Icon
+                size={40}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="shrink-0 text-forest"
+              />
 
-                <div>
-                  <h3 className="text-h4 text-heading lg:min-h-[2lh]">
-                    {title}
-                  </h3>
+              <div>
+                <h3 className="text-h4 text-heading lg:min-h-[2lh]">{title}</h3>
 
-                  <p className="mt-3 text-body text-charcoal">
-                    {description}
-                  </p>
-                </div>
-              </li>
-            ),
-          )}
+                <p className="mt-3 text-body text-charcoal">{description}</p>
+              </div>
+            </li>
+          ))}
         </ul>
       </Container>
     </section>

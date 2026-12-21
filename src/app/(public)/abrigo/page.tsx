@@ -4,6 +4,7 @@ import { ShelterHero } from "@/components/shelter/shelter-hero";
 import { ShelterMission } from "@/components/shelter/shelter-mission";
 import { ShelterCare } from "@/components/shelter/shelter-care";
 import { ShelterCatalog } from "@/components/shelter/shelter-catalog";
+import { AdoptionProcess } from "@/components/shelter/adoption-process";
 
 export const metadata: Metadata = {
   title: "Abrigo e adoção responsável | Canil Foster",
@@ -18,6 +19,7 @@ export default function ShelterPage() {
       <ShelterMission />
       <ShelterCare />
       <ShelterCatalog />
+      <AdoptionProcess />
     </main>
   );
 }

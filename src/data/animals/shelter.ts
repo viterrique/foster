@@ -22,9 +22,12 @@ export const shelterAnimals = [
     personality: ["Carinhosa", "Alegre", "Sociável"],
 
     rescueStory:
-      "Foi acolhida após ser encontrada nas ruas e passou por um período de recuperação e socialização.",
+      "Mel foi encontrada nas ruas e chegou ao Foster precisando de cuidados e de um lugar seguro para descansar. Durante sua recuperação, foi conquistando todos ao seu redor com sua alegria e seu jeito carinhoso. Hoje, basta ouvir o barulho da guia para se aproximar, abanando o rabo e pronta para mais um passeio.",
 
-    adoptionRequirements: ["Ambiente seguro", "Disponibilidade para passeios diários"],
+    adoptionRequirements: [
+      "Ambiente seguro e protegido contra fugas",
+      "Disponibilidade para passeios diários",
+    ],
 
     images: [
       {
@@ -55,9 +58,13 @@ export const shelterAnimals = [
 
     personality: ["Curioso", "Independente", "Tranquilo"],
 
-    rescueStory: "Foi resgatado ainda jovem e encontrou no Foster um ambiente seguro para crescer.",
+    rescueStory:
+      "Simba chegou ao Foster ainda filhote. Nos primeiros dias, preferia observar tudo do alto de uma prateleira, descobrindo aos poucos os sons e os movimentos ao seu redor. Com o tempo, começou a procurar a companhia dos cuidadores. Hoje, uma de suas formas favoritas de demonstrar confiança é escolher um lugar para descansar bem perto de alguém.",
 
-    adoptionRequirements: ["Residência com janelas protegidas", "Ambiente enriquecido para gatos"],
+    adoptionRequirements: [
+      "Residência com janelas e sacadas protegidas",
+      "Ambiente com espaços para explorar, brincar e descansar",
+    ],
 
     images: [
       {
@@ -88,7 +95,14 @@ export const shelterAnimals = [
 
     personality: ["Dócil", "Curioso", "Tranquilo"],
 
-    adoptionRequirements: ["Espaço adequado para a espécie", "Ambiente protegido"],
+    rescueStory:
+      "Tobias chegou ao Foster quando sua antiga família já não conseguia oferecer o espaço de que ele precisava. Aos poucos, foi explorando cada cantinho do novo ambiente, descobrindo esconderijos e criando sua própria rotina. Quando alguém se senta por perto, costuma se aproximar devagar, com as orelhas atentas e o focinho curioso.",
+
+    adoptionRequirements: [
+      "Espaço seguro para se movimentar e explorar",
+      "Ambiente protegido e adequado às necessidades da espécie",
+      "Disponibilidade para respeitar seu tempo de adaptação",
+    ],
 
     images: [
       {
@@ -122,13 +136,14 @@ export const shelterAnimals = [
     training: "Obediência básica",
 
     rescueStory:
-      "Max retornou ao Foster após uma mudança nas condições de vida de sua família e está pronto para encontrar um novo lar.",
+      "Max viveu parte de sua vida ao lado de uma família que o amava. Quando mudanças na vida de seus responsáveis dificultaram a continuidade dos cuidados, eles procuraram o Foster, e nossos portões se abriram novamente para recebê-lo. Por aqui, Max reencontrou uma rotina tranquila. Seus momentos favoritos continuam sendo os passeios e a companhia de pessoas em quem confia.",
 
     specialNeeds: ["Acompanhamento veterinário periódico"],
 
     adoptionRequirements: [
-      "Disponibilidade para adaptação gradual",
+      "Disponibilidade para uma adaptação gradual",
       "Espaço adequado para um cão de grande porte",
+      "Disponibilidade para passeios e atividades diárias",
     ],
 
     images: [
@@ -159,6 +174,15 @@ export const shelterAnimals = [
       "Amora é uma gata afetuosa que gosta de ambientes tranquilos e de receber carinho.",
 
     personality: ["Afetuosa", "Tranquila"],
+
+    rescueStory:
+      "Amora chegou ao Foster depois de passar um período sob os cuidados de uma pessoa que a encontrou sozinha. Desde os primeiros dias, mostrou preferência pelos cantinhos mais tranquilos do abrigo. Aos poucos, encontrou um jeito muito próprio de pedir carinho, aproximando-se devagar e encostando a cabeça na mão de quem está ao seu lado.",
+
+    adoptionRequirements: [
+      "Residência com janelas e sacadas protegidas",
+      "Ambiente tranquilo com espaços para descanso",
+      "Respeito ao seu tempo de adaptação",
+    ],
 
     images: [
       {

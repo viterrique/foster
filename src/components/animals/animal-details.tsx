@@ -10,10 +10,39 @@ import {
 import { cn } from "@/lib/cn";
 import type { Animal } from "@/types/animal";
 
+import { HeartHandshake, HeartPulse, House, type LucideIcon } from "lucide-react";
+
 export type AnimalDetailsProps = {
   animal: Animal;
   className?: string;
 };
+
+type AnimalStoryProps = {
+  story?: string;
+};
+
+function AnimalStory({ story }: AnimalStoryProps) {
+  if (!story?.trim()) {
+    return null;
+  }
+
+  return (
+    <section className="space-y-4 rounded-card bg-sage p-5 sm:p-6">
+      <div className="flex items-center gap-3">
+        <HeartHandshake
+          size={24}
+          strokeWidth={1.75}
+          aria-hidden="true"
+          className="shrink-0 text-moss"
+        />
+
+        <h2 className="text-lg font-semibold text-forest">Minha história</h2>
+      </div>
+
+      <p className="text-body leading-relaxed text-charcoal">{story}</p>
+    </section>
+  );
+}
 
 type DetailFieldProps = {
   label: string;
@@ -57,9 +86,10 @@ function DetailSection({ title, content }: DetailSectionProps) {
 type DetailListProps = {
   title: string;
   items?: readonly string[];
+  icon?: LucideIcon;
 };
 
-function DetailList({ title, items }: DetailListProps) {
+function DetailList({ title, items, icon: Icon }: DetailListProps) {
   const validItems = items?.filter((item) => item.trim());
 
   if (!validItems?.length) {
@@ -68,7 +98,13 @@ function DetailList({ title, items }: DetailListProps) {
 
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold text-forest">{title}</h2>
+      <div className="flex items-center gap-3">
+        {Icon && (
+          <Icon size={24} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-moss" />
+        )}
+
+        <h2 className="text-lg font-semibold text-forest">{title}</h2>
+      </div>
 
       <ul className={cn("list-disc space-y-2 pl-5", "text-body text-charcoal", "marker:text-moss")}>
         {validItems.map((item) => (
@@ -150,14 +186,16 @@ export function AnimalDetails({ animal, className }: AnimalDetailsProps) {
 
       {animal.purpose === "sale" && <DetailSection title="Linhagem" content={animal.lineage} />}
 
-      {animal.purpose === "adoption" && (
-        <DetailSection title="Minha história" content={animal.rescueStory} />
-      )}
+      {animal.purpose === "adoption" && <AnimalStory story={animal.rescueStory} />}
 
-      <DetailList title="Necessidades especiais" items={animal.specialNeeds} />
+      <DetailList title="Necessidades especiais" items={animal.specialNeeds} icon={HeartPulse} />
 
       {animal.purpose === "adoption" && (
-        <DetailList title="Requisitos para adoção" items={animal.adoptionRequirements} />
+        <DetailList
+          title="Requisitos para adoção"
+          items={animal.adoptionRequirements}
+          icon={House}
+        />
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BreedOverview } from "@/components/shepherds/breed-overview";
+import { ResponsibleBreeding } from "@/components/shepherds/responsible-breeding";
 import { ShepherdsHero } from "@/components/shepherds/shepherds-hero";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function ShepherdsPage() {
     <main>
       <ShepherdsHero />
       <BreedOverview />
+      <ResponsibleBreeding />
     </main>
   );
 }

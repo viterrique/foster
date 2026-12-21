@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 
-import { AnimalStatusBadge } from "@/components/animals/animal-status-badge";
-import { Container } from "@/components/ui/container";
+import { AnimalProfile } from "@/components/animals/animal-profile";
 import { routes } from "@/config/routes";
 import { animals } from "@/data/animals";
 import { getCatalogAnimals, getPublicAnimalBySlug } from "@/lib/animals";
@@ -51,23 +48,11 @@ export default async function ShepherdProfilePage({ params }: PageProps<"/pastor
 
   return (
     <main className="bg-ivory py-section">
-      <Container>
-        <Link
-          href={routes.shepherdsCatalog}
-          className="inline-flex min-h-11 items-center gap-2 font-semibold text-sage-dark hover:underline"
-        >
-          <ArrowLeft size={20} aria-hidden="true" />
-          Voltar para os pastores
-        </Link>
-
-        <div className="mt-10 max-w-reading space-y-6">
-          <AnimalStatusBadge status={shepherd.status} />
-
-          <h1 className="text-heading">{shepherd.name}</h1>
-
-          <p className="text-lead text-muted">{shepherd.description}</p>
-        </div>
-      </Container>
+      <AnimalProfile
+        animal={shepherd}
+        backHref={routes.shepherdsCatalog}
+        backLabel="Voltar para os pastores"
+      />
     </main>
   );
 }

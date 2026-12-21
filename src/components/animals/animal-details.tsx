@@ -47,7 +47,7 @@ function DetailSection({ title, content }: DetailSectionProps) {
 
   return (
     <section className="space-y-2">
-      <h3 className="text-lg font-semibold text-forest">{title}</h3>
+      <h2 className="text-lg font-semibold text-forest">{title}</h2>
 
       <p className="text-body leading-relaxed text-charcoal">{content}</p>
     </section>
@@ -68,7 +68,7 @@ function DetailList({ title, items }: DetailListProps) {
 
   return (
     <section className="space-y-3">
-      <h3 className="text-lg font-semibold text-forest">{title}</h3>
+      <h2 className="text-lg font-semibold text-forest">{title}</h2>
 
       <ul className={cn("list-disc space-y-2 pl-5", "text-body text-charcoal", "marker:text-moss")}>
         {validItems.map((item) => (
@@ -91,7 +91,7 @@ export function AnimalDetails({ animal, className }: AnimalDetailsProps) {
         <AnimalStatusBadge status={animal.status} />
 
         <div className="space-y-2">
-          <h2 className="text-forest">{animal.name}</h2>
+          <h1 className="text-heading">{animal.name}</h1>
 
           <p className="text-lg font-medium text-moss">{getAnimalTypeLabel(animal)}</p>
         </div>
@@ -118,7 +118,7 @@ export function AnimalDetails({ animal, className }: AnimalDetailsProps) {
       {/* Personalidade */}
       {personality && personality.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-lg font-semibold text-forest">Personalidade</h3>
+          <h2 className="text-lg font-semibold text-forest">Personalidade</h2>
 
           <ul className="flex flex-wrap gap-2">
             {personality.map((trait) => (

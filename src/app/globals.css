@@ -167,6 +167,13 @@
       z-index: 40;
     }
   }
+
+  @media (min-width: 64rem) and (min-height: 44rem) {
+    .animal-profile-gallery {
+      position: sticky;
+      top: 8rem;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

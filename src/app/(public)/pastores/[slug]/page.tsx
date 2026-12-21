@@ -5,6 +5,7 @@ import { AnimalProfile } from "@/components/animals/animal-profile";
 import { routes } from "@/config/routes";
 import { animals } from "@/data/animals";
 import { getCatalogAnimals, getPublicAnimalBySlug } from "@/lib/animals";
+import { AnimalInterest } from "@/components/animals/animal-interest";
 
 export function generateStaticParams() {
   const shepherds = getCatalogAnimals(animals, "sale");
@@ -52,6 +53,7 @@ export default async function ShepherdProfilePage({ params }: PageProps<"/pastor
         animal={shepherd}
         backHref={routes.shepherdsCatalog}
         backLabel="Voltar para os pastores"
+        actions={<AnimalInterest animal={shepherd} />}
       />
     </main>
   );

@@ -6,6 +6,7 @@ import { AboutInspirations } from "@/components/about/about-inspirations";
 import { AboutNameOrigin } from "@/components/about/about-name-origin";
 import { AboutPurpose } from "@/components/about/about-purpose";
 import { AboutPrinciples } from "@/components/about/about-principles";
+import { AboutMotto } from "@/components/about/about-motto";
 
 export const metadata: Metadata = {
   title: "Sobre o Foster | Canil Foster",
@@ -22,6 +23,7 @@ export default function AboutPage() {
       <AboutNameOrigin />
       <AboutPurpose />
       <AboutPrinciples />
+      <AboutMotto />
     </main>
   );
 }

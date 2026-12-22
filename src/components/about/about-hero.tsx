@@ -1,7 +1,11 @@
 import Image from "next/image";
-import { Sprout } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, Sprout } from "lucide-react";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { routes } from "@/config/routes";
+import { cn } from "@/lib/cn";
 
 export function AboutHero() {
   return (
@@ -13,7 +17,10 @@ export function AboutHero() {
               Sobre o Foster
             </p>
 
-            <h1 id="about-hero-title" className="mt-4 text-balance text-heading max-[360px]:text-[2.25rem]">
+            <h1
+              id="about-hero-title"
+              className="mt-4 text-balance text-heading max-[360px]:text-[2.25rem]"
+            >
               Um lugar para cada amigo.
             </h1>
 
@@ -22,6 +29,22 @@ export function AboutHero() {
               acolhimento de animais em situação de vulnerabilidade. Um lugar onde cada vida possa
               encontrar respeito, cuidado e a oportunidade de construir uma nova história.
             </p>
+
+            <div className="mt-8">
+              <Link
+                href={routes.aboutStory}
+                className={cn(
+                  buttonVariants({
+                    variant: "primary",
+                    size: "lg",
+                  }),
+                  "w-full sm:w-auto",
+                )}
+              >
+                Conheça nossa história
+                <ArrowDown size={20} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sage">

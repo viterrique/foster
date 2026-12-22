@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AboutHero } from "@/components/about/about-hero";
+import { AboutStory } from "@/components/about/about-story";
 
 export const metadata: Metadata = {
   title: "Sobre o Foster | Canil Foster",
@@ -12,6 +13,7 @@ export default function AboutPage() {
   return (
     <main>
       <AboutHero />
+      <AboutStory />
     </main>
   );
 }

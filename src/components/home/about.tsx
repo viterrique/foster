@@ -28,6 +28,7 @@ export function About() {
 
           <Link
             href={routes.about}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "secondary",

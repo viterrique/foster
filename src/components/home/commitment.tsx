@@ -62,6 +62,7 @@ export function Commitment() {
         <div className="mt-12 flex justify-center">
           <Link
             href={routes.commitment}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "secondary",

@@ -49,6 +49,7 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Link
               href={routes.shepherds}
+              data-back-to-top-avoid
               className={cn(
                 buttonVariants({
                   variant: "golden",
@@ -63,6 +64,7 @@ export function Hero() {
 
             <Link
               href={routes.shelter}
+              data-back-to-top-avoid
               className={cn(
                 buttonVariants({
                   variant: "outlineLight",

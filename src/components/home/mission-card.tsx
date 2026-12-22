@@ -37,6 +37,7 @@ export function MissionCard({ item }: MissionCardProps) {
         <div className="mt-auto pt-8">
           <Link
             href={action.href}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "primary",

@@ -32,6 +32,7 @@ export function ShelterCatalogResults({ animals }: ShelterCatalogResultsProps) {
       {availableFilters.length > 1 && (
         <div
           role="group"
+          data-back-to-top-avoid
           aria-label="Filtrar animais por espécie"
           className="mx-auto grid max-w-sm grid-cols-2 gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center"
         >

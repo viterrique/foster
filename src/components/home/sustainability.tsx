@@ -46,6 +46,7 @@ export function Sustainability() {
         <div className="mt-12 flex justify-center">
           <Link
             href={routes.transparency}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "outlineLight",

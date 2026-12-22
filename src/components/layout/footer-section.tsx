@@ -10,7 +10,10 @@ export function FooterSection({ title, children }: FooterSectionProps) {
   return (
     <>
       <details className="group border-t border-ivory/20 md:hidden">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold text-ivory focus-visible:outline-ivory [&::-webkit-details-marker]:hidden">
+        <summary
+          data-back-to-top-avoid
+          className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-heading text-lg font-semibold text-ivory focus-visible:outline-ivory [&::-webkit-details-marker]:hidden"
+        >
           {title}
 
           <ChevronDown

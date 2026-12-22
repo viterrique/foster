@@ -13,6 +13,7 @@
   --color-sage: #e4ebe4;
   --color-charcoal: #242b28;
   --color-stone-gray: #59635e;
+  --color-golden-light: #f2cf9f;
 
   /* Typography */
   --text-display: clamp(2.625rem, 2rem + 3vw, 4.5rem);

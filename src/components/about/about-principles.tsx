@@ -37,7 +37,7 @@ export function AboutPrinciples() {
         <div className="mt-12 border-t border-moss/25 pt-12 lg:mt-16 lg:pt-16">
           <h3 className="text-center text-h3 text-forest">Nossos valores</h3>
 
-          <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-12">
+          <ul className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 md:gap-y-10 lg:grid-cols-3 lg:gap-x-4 lg:gap-y-12 min-[68.75rem]:gap-x-12">
             {institutionalValues.map(({ id, title, description, icon: Icon }) => (
               <li
                 key={id}

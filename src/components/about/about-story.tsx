@@ -9,7 +9,7 @@ export function AboutStory() {
     <section
       id={aboutSectionIds.story}
       aria-labelledby="about-story-title"
-      className="bg-surface py-section"
+      className="bg-surface py-section-compact"
     >
       <Container>
         <SectionHeading
@@ -21,7 +21,7 @@ export function AboutStory() {
           className="mx-auto max-w-3xl"
         />
 
-        <div className="mx-auto mt-10 max-w-reading space-y-6 text-body leading-relaxed text-charcoal lg:mt-12">
+        <div className="mx-auto mt-8 max-w-reading space-y-4 text-body leading-relaxed text-charcoal lg:mt-10 lg:space-y-5">
           <p>
             Começa nas lembranças de uma infância compartilhada com{" "}
             <strong className="font-semibold text-forest">Cocota</strong>, uma papagaia que fez
@@ -95,7 +95,7 @@ export function AboutStory() {
           </p>
         </div>
 
-        <figure className="mx-auto mt-12 flex max-w-reading flex-col items-center text-center lg:mt-16">
+        <figure className="mx-auto mt-8 flex max-w-reading flex-col items-center text-center lg:mt-12">
           <Quote size={44} aria-hidden="true" className="fill-golden text-golden" />
 
           <blockquote className="mt-6">

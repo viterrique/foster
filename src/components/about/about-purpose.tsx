@@ -10,7 +10,7 @@ export function AboutPurpose() {
     <section
       id={aboutSectionIds.purpose}
       aria-labelledby="about-purpose-title"
-      className="bg-surface py-section"
+      className="bg-surface py-section-compact"
     >
       <Container>
         <SectionHeading
@@ -22,7 +22,7 @@ export function AboutPurpose() {
           className="mx-auto max-w-3xl"
         />
 
-        <div className="mx-auto mt-10 max-w-reading space-y-6 text-body leading-relaxed text-charcoal lg:mt-12">
+        <div className="mx-auto mt-8 max-w-reading space-y-4 text-body leading-relaxed text-charcoal lg:mt-10 lg:space-y-5">
           <p>
             Uma das grandes inspirações para esse sonho veio do trabalho da{" "}
             <strong className="font-semibold text-forest">AuFamily</strong>, um abrigo de animais de
@@ -42,7 +42,7 @@ export function AboutPurpose() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="mx-auto mt-8 grid max-w-5xl gap-6 lg:mt-12 lg:grid-cols-2 lg:gap-8">
           {purposePillars.map(({ id, title, icon: Icon, paragraphs }) => (
             <article
               key={id}
@@ -58,7 +58,7 @@ export function AboutPurpose() {
                 {title}
               </h3>
 
-              <div className="mt-5 space-y-5 text-body leading-relaxed text-charcoal">
+              <div className="mt-5 space-y-4 text-body leading-relaxed text-charcoal lg:space-y-5">
                 {paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -67,7 +67,7 @@ export function AboutPurpose() {
           ))}
         </div>
 
-        <div aria-hidden="true" className="mt-12 flex items-center justify-center gap-4 lg:mt-16">
+        <div aria-hidden="true" className="mt-8 flex items-center justify-center gap-4 lg:mt-12">
           <span className="h-px w-16 bg-golden" />
 
           <Heart size={24} strokeWidth={1.5} className="text-saddle" />
@@ -75,10 +75,10 @@ export function AboutPurpose() {
           <span className="h-px w-16 bg-golden" />
         </div>
 
-        <div className="mx-auto mt-10 max-w-reading text-center">
+        <div className="mx-auto mt-8 max-w-reading text-center lg:mt-10">
           <h3 className="text-h3 text-balance text-forest">Quando os dois caminhos se encontram</h3>
 
-          <div className="mt-6 space-y-6 text-body leading-relaxed text-charcoal">
+          <div className="mt-6 space-y-4 text-body leading-relaxed text-charcoal lg:space-y-5">
             <p>
               A proposta do Foster é destinar os recursos provenientes da venda dos pastores-alemães
               à manutenção do canil e do abrigo, contribuindo para o cuidado de todos os animais que

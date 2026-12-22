@@ -10,7 +10,7 @@ export function AboutFacilities() {
     <section
       id={aboutSectionIds.facilities}
       aria-labelledby="about-facilities-title"
-      className="bg-background py-section"
+      className="bg-background py-section-compact"
     >
       <Container>
         <SectionHeading
@@ -22,7 +22,7 @@ export function AboutFacilities() {
           className="mx-auto max-w-3xl"
         />
 
-        <ul className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-3 lg:gap-6 xl:gap-8">
+        <ul className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-3 lg:gap-6 xl:gap-8">
           {facilityImages.map(({ id, src, alt, title, description }) => (
             <li
               key={id}
@@ -47,7 +47,7 @@ export function AboutFacilities() {
           ))}
         </ul>
 
-        <p className="mx-auto mt-10 max-w-reading text-center text-sm leading-relaxed text-muted italic lg:mt-12">
+        <p className="mx-auto mt-8 max-w-reading text-center text-sm leading-relaxed text-muted italic lg:mt-10">
           As imagens são representações conceituais geradas por inteligência artificial. As
           instalações do Canil Foster ainda estão em fase de planejamento.
         </p>

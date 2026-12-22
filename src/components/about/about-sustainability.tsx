@@ -10,10 +10,10 @@ export function AboutSustainability() {
     <section
       id={aboutSectionIds.sustainability}
       aria-labelledby="about-sustainability-title"
-      className="bg-surface py-section"
+      className="bg-surface py-section-compact"
     >
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-24">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-24">
           <div>
             <SectionHeading
               headingId="about-sustainability-title"
@@ -21,7 +21,7 @@ export function AboutSustainability() {
               title="Cuidar hoje e continuar cuidando."
             />
 
-            <div className="mt-6 max-w-reading space-y-6 text-body leading-relaxed text-charcoal">
+            <div className="mt-6 max-w-reading space-y-4 text-body leading-relaxed text-charcoal lg:space-y-5">
               <p>
                 A proposta do Foster é destinar os recursos provenientes da venda dos
                 pastores-alemães à manutenção do canil e do abrigo, contribuindo para o cuidado de
@@ -40,7 +40,7 @@ export function AboutSustainability() {
             {sustainabilityItems.map(({ id, title, detailedDescription, icon: Icon }) => (
               <li
                 key={id}
-                className="flex items-start gap-4 py-6 first:pt-0 last:pb-0 md:gap-6 md:py-8"
+                className="flex items-start gap-4 py-5 first:pt-0 last:pb-0 md:gap-6 md:py-6"
               >
                 <Icon
                   size={36}
@@ -61,13 +61,13 @@ export function AboutSustainability() {
           </ul>
         </div>
 
-        <div className="mt-12 rounded-panel bg-sage p-6 md:p-8 lg:mt-16 lg:p-12">
+        <div className="mt-8 rounded-panel bg-sage p-6 md:p-8 lg:mt-12 lg:p-12">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <Sprout size={44} strokeWidth={1.5} aria-hidden="true" className="text-saddle-dark" />
 
             <h3 className="mt-5 text-h3 text-balance text-forest">Crescer com responsabilidade</h3>
 
-            <div className="mt-5 max-w-reading space-y-5 text-body leading-relaxed text-charcoal">
+            <div className="mt-5 max-w-reading space-y-4 text-body leading-relaxed text-charcoal lg:space-y-5">
               <p>
                 Respeitar os limites da instituição também é uma forma de cuidar. Quando atingirmos
                 nossa capacidade de acolhimento, poderemos precisar suspender temporariamente a

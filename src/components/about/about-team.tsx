@@ -10,7 +10,7 @@ export function AboutTeam() {
     <section
       id={aboutSectionIds.team}
       aria-labelledby="about-team-title"
-      className="bg-surface py-section"
+      className="bg-surface py-section-compact"
     >
       <Container>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-6">
@@ -38,7 +38,7 @@ export function AboutTeam() {
             </figcaption>
           </figure>
 
-          <div className="mx-auto max-w-reading space-y-6 text-body leading-relaxed text-charcoal lg:col-start-2">
+          <div className="mx-auto max-w-reading space-y-4 text-body leading-relaxed text-charcoal lg:col-start-2 lg:space-y-5">
             <p>
               Acreditamos que oferecer uma vida digna aos animais começa pelo respeito às pessoas
               que dedicam seu tempo, conhecimento e trabalho a eles.
@@ -68,7 +68,7 @@ export function AboutTeam() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-forest/15 pt-12 lg:mt-20 lg:pt-16">
+        <div className="mt-8 border-t border-forest/15 pt-8 lg:mt-12 lg:pt-12">
           <SectionHeading
             as="h3"
             eyebrow="Áreas de atuação"
@@ -78,7 +78,7 @@ export function AboutTeam() {
             className="mx-auto max-w-3xl"
           />
 
-          <ul className="mx-auto mt-10 grid max-w-5xl gap-x-12 gap-y-8 md:grid-cols-2 lg:mt-12 lg:gap-y-10">
+          <ul className="mx-auto mt-8 grid max-w-5xl gap-x-12 gap-y-6 md:grid-cols-2 lg:mt-10 lg:gap-y-8">
             {teamAreas.map(({ id, title, description, icon: Icon }) => (
               <li key={id} className="flex items-start gap-4 md:gap-5">
                 <Icon
@@ -98,10 +98,10 @@ export function AboutTeam() {
           </ul>
         </div>
 
-        <div className="mt-12 rounded-panel bg-sage px-6 py-10 md:p-10 lg:mt-20 lg:p-14">
+        <div className="mt-8 rounded-panel bg-sage px-6 py-8 md:px-10 lg:mt-12 lg:px-14 lg:py-10">
           <h3 className="text-center text-h3 text-balance text-forest">Cuidar de quem cuida</h3>
 
-          <ul className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-10">
+          <ul className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-8">
             {teamCommitments.map(({ id, title, description, icon: Icon }) => (
               <li key={id} className="flex flex-col items-center text-center">
                 <Icon size={40} strokeWidth={1.5} aria-hidden="true" className="text-saddle-dark" />

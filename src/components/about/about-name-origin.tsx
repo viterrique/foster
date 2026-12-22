@@ -9,11 +9,11 @@ export function AboutNameOrigin() {
     <section
       id={aboutSectionIds.nameOrigin}
       aria-labelledby="about-name-origin-title"
-      className="bg-forest py-section"
+      className="bg-forest py-section-compact"
     >
       <Container>
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-8">
-          <div className="space-y-6">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-8">
+          <div className="space-y-4 lg:space-y-5">
             <SectionHeading
               headingId="about-name-origin-title"
               eyebrow="A origem do nosso nome"
@@ -21,7 +21,7 @@ export function AboutNameOrigin() {
               tone="inverse"
             />
 
-            <div className="space-y-6 text-body leading-relaxed text-sage">
+            <div className="space-y-4 text-body leading-relaxed text-sage lg:space-y-5">
               <p>
                 A inspiração para o nome nasceu de uma lembrança de infância, das tardes
                 compartilhadas entre irmãos assistindo a{" "}
@@ -46,7 +46,7 @@ export function AboutNameOrigin() {
             />
           </div>
 
-          <div className="space-y-6 text-body leading-relaxed text-sage">
+          <div className="space-y-4 text-body leading-relaxed text-sage lg:space-y-5">
             <p>
               Entre tantos amigos imaginários, um deles ocupava um lugar especial. Seu nome era{" "}
               <strong className="font-semibold text-ivory">Eduardo</strong>.
@@ -76,7 +76,7 @@ export function AboutNameOrigin() {
           </div>
         </div>
 
-        <div className="mx-auto mt-12 max-w-reading space-y-6 text-center text-body leading-relaxed text-sage lg:mt-16">
+        <div className="mx-auto mt-8 max-w-reading space-y-4 text-center text-body leading-relaxed text-sage lg:mt-12 lg:space-y-5">
           <p>
             A própria mansão carregava outro significado importante. Era um lugar onde amigos que
             precisavam de uma nova família podiam encontrar proteção, companhia e alegria enquanto
@@ -86,7 +86,7 @@ export function AboutNameOrigin() {
           <p>É esse sentimento que queremos trazer para cada vida acolhida pelo Foster.</p>
         </div>
 
-        <div className="mt-12 border-t border-ivory/20 pt-12 text-center lg:mt-16 lg:pt-16">
+        <div className="mt-8 border-t border-ivory/20 pt-8 text-center lg:mt-12 lg:pt-12">
           <div className="mx-auto max-w-reading">
             <h3 className="font-heading text-h2 text-ivory">
               <dfn lang="en" className="not-italic">

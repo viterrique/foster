@@ -13,7 +13,7 @@ export function AboutHero() {
               Sobre o Foster
             </p>
 
-            <h1 id="about-hero-title" className="mt-4 text-balance text-heading">
+            <h1 id="about-hero-title" className="mt-4 text-balance text-heading max-[360px]:text-[2.25rem]">
               Um lugar para cada amigo.
             </h1>
 

@@ -36,7 +36,7 @@ export function About() {
               "mt-8 w-full sm:w-auto",
             )}
           >
-            	Conheça o Foster
+            Conheça o Foster
             <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </div>

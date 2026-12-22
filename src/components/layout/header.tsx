@@ -11,6 +11,7 @@ export function Header() {
     <header className="site-header border-b border-forest/10 bg-background">
       <Container className="flex flex-wrap items-center justify-between gap-x-8">
         <Link
+          id="site-logo"
           href={routes.home}
           aria-label="Canil Foster — Página inicial"
           className="inline-flex min-h-18 shrink-0 items-center md:min-h-24"

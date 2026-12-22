@@ -47,6 +47,19 @@ export function BackToTop() {
     };
   }, [pathname]);
 
+  function handleBackToTop() {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const siteLogo = document.getElementById("site-logo");
+
+    siteLogo?.focus({ preventScroll: true });
+
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+    });
+  }
+
   if (!isVisible) {
     return null;
   }
@@ -56,6 +69,7 @@ export function BackToTop() {
       type="button"
       variant="primary"
       aria-label="Voltar ao topo"
+      onClick={handleBackToTop}
       className={cn(
         "fixed right-5 bottom-5 z-30",
         "size-12 rounded-full! p-0",

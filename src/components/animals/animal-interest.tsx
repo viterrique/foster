@@ -44,6 +44,7 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
 
         <Link
           href={catalogHref}
+          data-back-to-top-avoid
           className={cn(
             buttonVariants({
               variant: "secondary",
@@ -108,6 +109,7 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
 
       <a
         href={interestUrl}
+        data-back-to-top-avoid
         target="_blank"
         rel="noopener noreferrer"
         className={cn(

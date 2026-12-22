@@ -48,6 +48,7 @@ export function FeaturedAnimals({ purpose }: FeaturedAnimalsProps) {
         <div className="mt-4 flex justify-center md:mt-10">
           <Link
             href={action.href}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "secondary",

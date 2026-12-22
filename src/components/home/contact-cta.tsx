@@ -41,6 +41,7 @@ export function ContactCTA() {
               {contactLinks.whatsapp && (
                 <a
                   href={contactLinks.whatsapp}
+                  data-back-to-top-avoid
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(
@@ -60,6 +61,7 @@ export function ContactCTA() {
               {contactLinks.email && (
                 <a
                   href={contactLinks.email}
+                  data-back-to-top-avoid
                   className={cn(
                     buttonVariants({
                       variant: contactLinks.whatsapp ? "secondary" : "primary",

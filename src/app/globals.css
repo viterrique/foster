@@ -176,6 +176,26 @@
       top: 8rem;
     }
   }
+
+  .back-to-top {
+    --back-to-top-offset: 1.25rem;
+
+    right: calc(var(--back-to-top-offset) + env(safe-area-inset-right, 0px));
+
+    bottom: calc(var(--back-to-top-offset) + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 64rem) {
+    .back-to-top {
+      --back-to-top-offset: 2rem;
+    }
+  }
+
+  @media (width < 64rem) {
+    body:has([data-mobile-menu-trigger][aria-expanded="true"]) .back-to-top {
+      display: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

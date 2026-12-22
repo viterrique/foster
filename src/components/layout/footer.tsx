@@ -70,6 +70,7 @@ export function Footer() {
 
           <Link
             href={returnNavigation.href}
+            data-back-to-top-avoid
             className={cn(
               buttonVariants({
                 variant: "golden",
@@ -82,7 +83,7 @@ export function Footer() {
           </Link>
         </section>
 
-        <div className="border-t border-ivory/20 py-6">
+        <div className="border-t border-ivory/20 pt-6 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
           <p className="text-center text-small text-sage md:text-left">
             © Canil Foster. Todos os direitos reservados.
           </p>

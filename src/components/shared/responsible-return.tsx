@@ -45,6 +45,7 @@ export function ResponsibleReturn({ className, showAction = true }: ResponsibleR
           {showAction && (
             <Link
               href={returnNavigation.href}
+              data-back-to-top-avoid
               className={cn(
                 buttonVariants({
                   variant: "primary",

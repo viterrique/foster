@@ -73,6 +73,7 @@ export function MobileNavigation() {
       <button
         ref={buttonRef}
         type="button"
+        data-mobile-menu-trigger
         aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         aria-expanded={isOpen}
         aria-controls={menuId}

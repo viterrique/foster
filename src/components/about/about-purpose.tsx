@@ -3,10 +3,15 @@ import { Heart } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { purposePillars } from "@/data/about-purpose";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutPurpose() {
   return (
-    <section aria-labelledby="about-purpose-title" className="bg-surface py-section">
+    <section
+      id={aboutSectionIds.purpose}
+      aria-labelledby="about-purpose-title"
+      className="bg-surface py-section"
+    >
       <Container>
         <SectionHeading
           headingId="about-purpose-title"

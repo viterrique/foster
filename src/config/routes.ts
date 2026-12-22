@@ -9,15 +9,35 @@ const paths = {
   privacy: "/privacidade",
 } as const;
 
+export const aboutSectionIds = {
+  story: "nossa-historia",
+  nameOrigin: "origem-do-nome",
+  purpose: "nosso-proposito",
+  principles: "principios",
+  sustainability: "sustentabilidade",
+  facilities: "estrutura",
+  team: "equipe",
+} as const;
+
 export const routes = {
   ...paths,
+
   animalReturn: `${paths.commitment}#devolucao`,
   homeContact: `${paths.home}#contato`,
+
   shepherdsBreed: `${paths.shepherds}#sobre-a-raca`,
   shepherdsCatalog: `${paths.shepherds}#nossos-pastores`,
+
   shelterMission: `${paths.shelter}#nossa-missao`,
   shelterCatalog: `${paths.shelter}#animais-para-adocao`,
-  aboutStory: `${paths.about}#nossa-historia`,
+
+  aboutStory: `${paths.about}#${aboutSectionIds.story}`,
+  aboutNameOrigin: `${paths.about}#${aboutSectionIds.nameOrigin}`,
+  aboutPurpose: `${paths.about}#${aboutSectionIds.purpose}`,
+  aboutPrinciples: `${paths.about}#${aboutSectionIds.principles}`,
+  aboutSustainability: `${paths.about}#${aboutSectionIds.sustainability}`,
+  aboutFacilities: `${paths.about}#${aboutSectionIds.facilities}`,
+  aboutTeam: `${paths.about}#${aboutSectionIds.team}`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

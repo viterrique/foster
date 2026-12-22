@@ -2,11 +2,12 @@ import { Quote } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutStory() {
   return (
     <section
-      id="nossa-historia"
+      id={aboutSectionIds.story}
       aria-labelledby="about-story-title"
       className="bg-surface py-section"
     >

@@ -3,10 +3,15 @@ import { Sprout } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { sustainabilityItems } from "@/data/sustainability";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutSustainability() {
   return (
-    <section aria-labelledby="about-sustainability-title" className="bg-surface py-section">
+    <section
+      id={aboutSectionIds.sustainability}
+      aria-labelledby="about-sustainability-title"
+      className="bg-surface py-section"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 xl:gap-24">
           <div>

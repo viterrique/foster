@@ -4,10 +4,15 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { institution } from "@/data/institution";
 import { institutionalValues } from "@/data/institutional-values";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutPrinciples() {
   return (
-    <section aria-labelledby="about-principles-title" className="bg-sage py-section">
+    <section
+      id={aboutSectionIds.principles}
+      aria-labelledby="about-principles-title"
+      className="bg-sage py-section"
+    >
       <Container>
         <SectionHeading
           headingId="about-principles-title"

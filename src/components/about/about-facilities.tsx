@@ -3,10 +3,15 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { facilityImages } from "@/data/facilities";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutFacilities() {
   return (
-    <section aria-labelledby="about-facilities-title" className="bg-background py-section">
+    <section
+      id={aboutSectionIds.facilities}
+      aria-labelledby="about-facilities-title"
+      className="bg-background py-section"
+    >
       <Container>
         <SectionHeading
           headingId="about-facilities-title"

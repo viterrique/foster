@@ -3,10 +3,15 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { teamAreas, teamCommitments } from "@/data/about-team";
+import { aboutSectionIds } from "@/config/routes";
 
 export function AboutTeam() {
   return (
-    <section aria-labelledby="about-team-title" className="bg-surface py-section">
+    <section
+      id={aboutSectionIds.team}
+      aria-labelledby="about-team-title"
+      className="bg-surface py-section"
+    >
       <Container>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-x-16 lg:gap-y-6">
           <SectionHeading

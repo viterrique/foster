@@ -21,6 +21,12 @@ export type ScreeningCriterion = {
   icon: LucideIcon;
 };
 
+export type ScreeningFAQItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
 export const commitmentSteps = [
   {
     id: "screening",
@@ -86,3 +92,54 @@ export const screeningCriteria = [
     icon: HeartHandshake,
   },
 ] as const satisfies readonly ScreeningCriterion[];
+
+export const screeningFAQ = [
+  {
+    id: "first-time",
+    question: "Posso receber um animal mesmo sem experiência anterior?",
+    answer:
+      "Sim. Todos nós começamos em algum momento. A disposição para aprender, compreender as necessidades do animal e oferecer os cuidados adequados será considerada durante a avaliação. Nossa intenção é ajudar você a se preparar para essa nova responsabilidade.",
+  },
+  {
+    id: "housing",
+    question: "Preciso morar em uma casa com quintal?",
+    answer:
+      "Não necessariamente. Cada animal possui necessidades diferentes. Consideramos as condições de segurança, o espaço disponível, a rotina de atividades e as oportunidades de convivência. Um apartamento também pode ser um lar adequado, dependendo das características do animal.",
+  },
+  {
+    id: "adaptations",
+    question: "E se meu ambiente ainda precisar de adaptações?",
+    answer:
+      "Quando identificarmos a necessidade de alguma mudança, orientaremos você sobre os ajustes necessários. As adaptações serão de responsabilidade da futura família, e a entrega acontecerá após a confirmação de que o ambiente está preparado para receber o animal.",
+  },
+  {
+    id: "purchase-and-adoption",
+    question: "A avaliação é diferente para compra e adoção?",
+    answer:
+      "Os princípios de cuidado, respeito e responsabilidade são os mesmos. Durante a avaliação, também consideramos as particularidades de cada espécie, a idade, o comportamento, as condições de saúde e, no caso dos pastores-alemães, a finalidade desejada para a aquisição.",
+  },
+  {
+    id: "animal-choice",
+    question: "Posso escolher qualquer animal?",
+    answer:
+      "Sua preferência será sempre considerada. Nossa equipe também poderá apresentar outros animais quando identificar uma possibilidade de convivência mais adequada à sua realidade. Queremos ajudar você a encontrar um companheiro com quem possa construir uma relação duradoura.",
+  },
+  {
+    id: "gifts",
+    question: "Posso comprar ou adotar um animal para presentear alguém?",
+    answer:
+      "A decisão de receber um animal deve contar com a participação e o consentimento de quem assumirá essa responsabilidade. Por isso, não realizaremos entregas destinadas a presentes-surpresa. A pessoa que ficará responsável pelo animal deverá participar de todo o processo.",
+  },
+  {
+    id: "cost",
+    question: "Existe algum custo para participar da avaliação?",
+    answer:
+      "Não. A avaliação de compatibilidade será gratuita e fará parte de todos os processos de aquisição e adoção. Também queremos ajudar você a compreender os custos envolvidos nos cuidados com o animal e a planejar essa nova responsabilidade.",
+  },
+  {
+    id: "reassessment",
+    question: "Posso participar novamente caso não seja aprovado?",
+    answer:
+      "Sim, quando houver possibilidade de adequação. Sabemos que circunstâncias podem mudar e que muitas famílias precisam de tempo para se preparar. Reconhecemos o esforço de quem busca oferecer melhores condições de vida a um animal e estamos dispostos a realizar uma nova avaliação.",
+  },
+] as const satisfies readonly ScreeningFAQItem[];

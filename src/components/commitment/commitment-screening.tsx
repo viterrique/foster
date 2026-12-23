@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ScreeningCriteria } from "@/components/commitment/screening-criteria";
+import { ScreeningFAQ } from "@/components/commitment/screening-faq";
 import { commitmentSectionIds } from "@/config/routes";
 
 export function CommitmentScreening() {
@@ -62,6 +63,7 @@ export function CommitmentScreening() {
           </div>
         </div>
         <ScreeningCriteria />
+        <ScreeningFAQ />
       </Container>
     </section>
   );

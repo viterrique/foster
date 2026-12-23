@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ScreeningCriteria } from "@/components/commitment/screening-criteria";
 import { ScreeningFAQ } from "@/components/commitment/screening-faq";
+import { ScreeningMessage } from "@/components/commitment/screening-message";
 import { commitmentSectionIds } from "@/config/routes";
 
 export function CommitmentScreening() {
@@ -64,6 +65,7 @@ export function CommitmentScreening() {
         </div>
         <ScreeningCriteria />
         <ScreeningFAQ />
+        <ScreeningMessage />
       </Container>
     </section>
   );

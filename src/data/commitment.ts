@@ -1,8 +1,11 @@
 import {
+  BookOpen,
+  ClipboardCheck,
   Clock3,
   Compass,
   HeartHandshake,
   House,
+  MessagesSquare,
   UsersRound,
   Wallet,
   type LucideIcon,
@@ -14,12 +17,13 @@ export type CommitmentStep = {
   description: string;
 };
 
-export type ScreeningCriterion = {
-  id: string;
-  title: string;
-  description: string;
+export type CommitmentTopic = CommitmentStep & {
   icon: LucideIcon;
 };
+
+export type ScreeningCriterion = CommitmentTopic;
+
+export type InterviewTopic = CommitmentTopic;
 
 export type ScreeningFAQItem = {
   id: string;
@@ -36,9 +40,9 @@ export const commitmentSteps = [
   },
   {
     id: "interview",
-    title: "Entrevista",
+    title: "Conhecendo a futura família",
     description:
-      "Conversamos sobre a personalidade e as necessidades do animal, esclarecemos dúvidas e alinhamos responsabilidades.",
+      "Conversamos sobre suas expectativas, compartilhamos a história e as necessidades do animal e esclarecemos as responsabilidades dessa nova etapa.",
   },
   {
     id: "follow-up",
@@ -143,3 +147,27 @@ export const screeningFAQ = [
       "Sim, quando houver possibilidade de adequação. Sabemos que circunstâncias podem mudar e que muitas famílias precisam de tempo para se preparar. Reconhecemos o esforço de quem busca oferecer melhores condições de vida a um animal e estamos dispostos a realizar uma nova avaliação.",
   },
 ] as const satisfies readonly ScreeningFAQItem[];
+
+export const interviewTopics = [
+  {
+    id: "family-story",
+    title: "Conhecemos sua história",
+    description:
+      "Ouvimos suas expectativas, conversamos sobre a rotina da família e buscamos compreender suas dúvidas, experiências e planos para a chegada do novo companheiro.",
+    icon: MessagesSquare,
+  },
+  {
+    id: "animal-story",
+    title: "Compartilhamos a história do animal",
+    description:
+      "Apresentamos o histórico conhecido, a personalidade, as condições de saúde e as necessidades individuais do animal, incluindo os desafios que poderão surgir durante a convivência.",
+    icon: BookOpen,
+  },
+  {
+    id: "next-steps",
+    title: "Preparamos os próximos passos",
+    description:
+      "Conversamos sobre os cuidados diários, os custos envolvidos, o período de adaptação e as responsabilidades que acompanharão essa relação durante toda a vida.",
+    icon: ClipboardCheck,
+  },
+] as const satisfies readonly InterviewTopic[];

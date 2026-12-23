@@ -38,7 +38,10 @@ export function CommitmentScreening() {
               </p>
             </div>
 
-            <div data-back-to-top-avoid className="mt-8 max-w-reading border-l-2 border-golden pl-5">
+            <div
+              data-back-to-top-avoid
+              className="mt-8 max-w-reading border-l-2 border-golden pl-5"
+            >
               <p className="text-body font-medium text-forest">
                 Se alguma adaptação for necessária, queremos orientar você nesse caminho. Estar
                 disposto a aprender e se preparar também é uma forma de demonstrar amor e

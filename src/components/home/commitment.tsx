@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { CommitmentTimeline } from "@/components/shared/commitment-timeline";
+import { ResponsibleReturn } from "@/components/shared/responsible-return";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/config/routes";
 import { commitmentSteps } from "@/data/commitment";
 import { cn } from "@/lib/cn";
-import { ResponsibleReturn } from "@/components/shared/responsible-return";
 
 export function Commitment() {
   return (
@@ -21,43 +22,7 @@ export function Commitment() {
           align="center"
         />
 
-        <ol className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-3 lg:gap-8">
-          {commitmentSteps.map(({ id, title, description }, index) => (
-            <li
-              key={id}
-              className={cn(
-                "relative flex items-start gap-5",
-                "lg:flex-col lg:items-center lg:text-center",
-                "after:absolute after:bg-sage after:content-['']",
-                "after:top-7 after:left-7 after:w-0.5",
-                "after:h-[calc(100%+2.5rem)]",
-                "after:-translate-x-1/2",
-                "last:after:hidden",
-                "lg:after:top-8 lg:after:left-1/2",
-                "lg:after:h-0.5 lg:after:w-[calc(100%+2rem)]",
-                "lg:after:translate-x-0 lg:after:-translate-y-1/2",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "relative z-10 flex size-14 shrink-0",
-                  "items-center justify-center rounded-full",
-                  "bg-forest font-heading text-h4 text-ivory",
-                  "lg:size-16",
-                )}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <div className="min-w-0">
-                <h3 className="text-h4">{title}</h3>
-
-                <p className="mt-3 max-w-reading text-body text-muted">{description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <CommitmentTimeline steps={commitmentSteps} className="mt-12" />
 
         <div className="mt-12 flex justify-center">
           <Link

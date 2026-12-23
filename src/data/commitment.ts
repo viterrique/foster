@@ -7,15 +7,15 @@ export type CommitmentStep = {
 export const commitmentSteps = [
   {
     id: "screening",
-    title: "Triagem",
+    title: "Avaliação de compatibilidade",
     description:
-      "Conhecemos sua rotina, o ambiente onde o animal viverá e suas expectativas para entender se vocês combinam.",
+      "Conhecemos sua rotina, suas motivações e o ambiente onde o animal viverá para entender se vocês combinam.",
   },
   {
     id: "interview",
     title: "Entrevista",
     description:
-      "Conversamos sobre a personalidade, as necessidades e os cuidados de cada animal, esclarecendo dúvidas e alinhando responsabilidades.",
+      "Conversamos sobre a personalidade e as necessidades do animal, esclarecemos dúvidas e alinhamos responsabilidades.",
   },
   {
     id: "follow-up",

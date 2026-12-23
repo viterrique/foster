@@ -19,10 +19,18 @@ export const aboutSectionIds = {
   team: "equipe",
 } as const;
 
+export const commitmentSectionIds = {
+  overview: "nosso-processo",
+  screening: "avaliacao-de-compatibilidade",
+  interview: "entrevista",
+  followUp: "acompanhamento",
+  animalReturn: "devolucao",
+} as const;
+
 export const routes = {
   ...paths,
 
-  animalReturn: `${paths.commitment}#devolucao`,
+  animalReturn: `${paths.commitment}#${commitmentSectionIds.animalReturn}`,
   homeContact: `${paths.home}#contato`,
 
   shepherdsBreed: `${paths.shepherds}#sobre-a-raca`,
@@ -38,6 +46,11 @@ export const routes = {
   aboutSustainability: `${paths.about}#${aboutSectionIds.sustainability}`,
   aboutFacilities: `${paths.about}#${aboutSectionIds.facilities}`,
   aboutTeam: `${paths.about}#${aboutSectionIds.team}`,
+
+  commitmentOverview: `${paths.commitment}#${commitmentSectionIds.overview}`,
+  commitmentScreening: `${paths.commitment}#${commitmentSectionIds.screening}`,
+  commitmentInterview: `${paths.commitment}#${commitmentSectionIds.interview}`,
+  commitmentFollowUp: `${paths.commitment}#${commitmentSectionIds.followUp}`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

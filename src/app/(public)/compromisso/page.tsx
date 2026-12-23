@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { CommitmentHero } from "@/components/commitment/commitment-hero";
 import { CommitmentOverview } from "@/components/commitment/commitment-overview";
+import { CommitmentScreening } from "@/components/commitment/commitment-screening";
 
 export const metadata: Metadata = {
   title: "Compromisso Foster | Canil Foster",
@@ -14,6 +15,7 @@ export default function CommitmentPage() {
     <main>
       <CommitmentHero />
       <CommitmentOverview />
+      <CommitmentScreening />
     </main>
   );
 }

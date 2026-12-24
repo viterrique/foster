@@ -1,5 +1,6 @@
 import { HouseHeart } from "lucide-react";
 
+import { ReturnContact } from "@/components/commitment/return-contact";
 import { institution } from "@/data/institution";
 
 export function ReturnMessage() {
@@ -36,6 +37,8 @@ export function ReturnMessage() {
         <p className="mt-6 font-heading text-quote text-balance text-forest italic md:mt-8">
           {closing}
         </p>
+
+        <ReturnContact />
       </div>
     </section>
   );

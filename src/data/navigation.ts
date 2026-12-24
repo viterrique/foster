@@ -1,4 +1,5 @@
 import { routes, type AppRoute } from "@/config/routes";
+import { hasReturnContact } from "@/data/contact";
 
 export type NavigationItem = {
   label: string;
@@ -51,6 +52,6 @@ export const institutionalNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 export const returnNavigation = {
-  label: "Solicitar reacolhimento",
-  href: routes.animalReturn,
+  label: hasReturnContact ? "Solicitar reacolhimento" : "Conhecer o reacolhimento",
+  href: hasReturnContact ? routes.commitmentReturnContact : routes.animalReturn,
 } as const satisfies NavigationItem;

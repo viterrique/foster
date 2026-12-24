@@ -25,6 +25,7 @@ export const commitmentSectionIds = {
   interview: "entrevista",
   followUp: "acompanhamento",
   animalReturn: "devolucao",
+  returnContact: "contato-reacolhimento",
 } as const;
 
 export const routes = {
@@ -51,6 +52,7 @@ export const routes = {
   commitmentScreening: `${paths.commitment}#${commitmentSectionIds.screening}`,
   commitmentInterview: `${paths.commitment}#${commitmentSectionIds.interview}`,
   commitmentFollowUp: `${paths.commitment}#${commitmentSectionIds.followUp}`,
+  commitmentReturnContact: `${paths.commitment}#${commitmentSectionIds.returnContact}`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

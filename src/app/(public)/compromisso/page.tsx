@@ -6,6 +6,7 @@ import { CommitmentScreening } from "@/components/commitment/commitment-screenin
 import { CommitmentInterview } from "@/components/commitment/commitment-interview";
 import { CommitmentFollowUp } from "@/components/commitment/commitment-follow-up";
 import { CommitmentReturn } from "@/components/commitment/commitment-return";
+import { CommitmentNavigation } from "@/components/commitment/commitment-navigation";
 
 export const metadata: Metadata = {
   title: "Compromisso Foster | Canil Foster",
@@ -17,6 +18,7 @@ export default function CommitmentPage() {
   return (
     <main>
       <CommitmentHero />
+      <CommitmentNavigation />
       <CommitmentOverview />
       <CommitmentScreening />
       <CommitmentInterview />

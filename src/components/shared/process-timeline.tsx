@@ -4,9 +4,14 @@ import { cn } from "@/lib/cn";
 export type ProcessTimelineProps = {
   steps: readonly CommitmentStep[];
   className?: string;
+  headingAs?: "h3" | "h4";
 };
 
-export function ProcessTimeline({ steps, className }: ProcessTimelineProps) {
+export function ProcessTimeline({
+  steps,
+  className,
+  headingAs: Heading = "h3",
+}: ProcessTimelineProps) {
   return (
     <ol className={cn("flex flex-col gap-10", className)}>
       {steps.map(({ id, title, description }, index) => (
@@ -38,7 +43,7 @@ export function ProcessTimeline({ steps, className }: ProcessTimelineProps) {
           </span>
 
           <div className="min-w-0">
-            <h3 className="text-h4 text-heading">{title}</h3>
+            <Heading className="text-h4 text-heading">{title}</Heading>
 
             <p className="mt-3 max-w-reading text-body text-muted">{description}</p>
           </div>

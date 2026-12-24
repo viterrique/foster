@@ -171,3 +171,36 @@ export const interviewTopics = [
     icon: ClipboardCheck,
   },
 ] as const satisfies readonly InterviewTopic[];
+
+export const followUpSteps = [
+  {
+    id: "arrival",
+    title: "Chegada ao novo lar",
+    description:
+      "Antes da despedida, prepararemos um guia individual com informações sobre a rotina, a alimentação, os hábitos e os cuidados do animal. Também combinaremos nosso primeiro contato.",
+  },
+  {
+    id: "first-days",
+    title: "Primeiros dias",
+    description:
+      "Queremos saber como foi a chegada, como estão sendo os primeiros momentos em família e ajudar com as dúvidas que surgirem nessa nova rotina.",
+  },
+  {
+    id: "adaptation",
+    title: "Período de adaptação",
+    description:
+      "Acompanharemos a alimentação, o comportamento, o bem-estar emocional e a convivência com os demais integrantes da família, respeitando o tempo de cada animal.",
+  },
+  {
+    id: "first-months",
+    title: "Primeiros meses",
+    description:
+      "Conversaremos sobre o desenvolvimento do animal, as mudanças de comportamento e os desafios da convivência, oferecendo orientações de acordo com suas necessidades.",
+  },
+  {
+    id: "lifelong",
+    title: "Durante toda a vida",
+    description:
+      "Quando todos estiverem adaptados, nossos contatos serão mais espaçados. Ainda assim, queremos saber como vocês estão, celebrar cada aniversário e continuar disponíveis sempre que precisarem.",
+  },
+] as const satisfies readonly CommitmentStep[];

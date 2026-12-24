@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ReturnPrinciples } from "@/components/commitment/return-principles";
+import { ReturnTimeline } from "@/components/commitment/return-timeline";
 import { commitmentSectionIds } from "@/config/routes";
 
 export function CommitmentReturn() {
@@ -57,6 +58,7 @@ export function CommitmentReturn() {
         </div>
 
         <ReturnPrinciples />
+        <ReturnTimeline />
       </Container>
     </section>
   );

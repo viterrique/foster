@@ -232,3 +232,36 @@ export const returnPrinciples = [
     icon: HandHeart,
   },
 ] as const satisfies readonly ReturnPrinciple[];
+
+export const returnSteps = [
+  {
+    id: "contact",
+    title: "Entre em contato",
+    description:
+      "Conte conosco assim que perceber que precisa de ajuda. Você poderá conversar com nossa equipe mesmo que ainda esteja considerando sua decisão ou tenha dúvidas sobre o reacolhimento.",
+  },
+  {
+    id: "conversation",
+    title: "Conversamos com você",
+    description:
+      "Ouviremos sua situação com respeito, compreenderemos as necessidades do animal e identificaremos eventuais urgências. Se desejar, também poderemos avaliar alternativas que permitam a permanência dele em sua família.",
+  },
+  {
+    id: "preparation",
+    title: "Preparamos o retorno",
+    description:
+      "Organizaremos juntos a data, o transporte e os cuidados necessários para que o retorno aconteça de maneira tranquila e segura, dando prioridade às situações de urgência.",
+  },
+  {
+    id: "reception",
+    title: "Recebemos seu amigo",
+    description:
+      "Nossa equipe estará preparada para recebê-lo com carinho e atenção. Você poderá trazer seus pertences e, se desejar, reservar um momento de privacidade para se despedir.",
+  },
+  {
+    id: "new-beginning",
+    title: "Um novo começo",
+    description:
+      "Cada animal receberá uma avaliação individual e terá o tempo necessário para se readaptar. Quando estiver preparado, poderá encontrar uma nova família por meio da adoção responsável. Até lá, continuará sob nossos cuidados.",
+  },
+] as const satisfies readonly CommitmentStep[];

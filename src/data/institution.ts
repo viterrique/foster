@@ -12,4 +12,14 @@ export const institution = {
     continuation:
       "Buscamos pessoas dispostas a assumir, com amor e responsabilidade, o compromisso de cuidar de uma vida.",
   },
+  returnMessage: {
+    title: "Sempre haverá um lugar para recomeçar.",
+    paragraphs: [
+      "Reconhecer que já não conseguimos oferecer os cuidados de que alguém precisa pode ser uma das decisões mais difíceis que enfrentamos.",
+      "Sabemos que uma despedida pode carregar anos de histórias, lembranças e momentos felizes. Tudo o que vocês viveram juntos continuará tendo importância.",
+      "Se esse dia chegar, queremos que você tenha a tranquilidade de saber que seu amigo estará em boas mãos.",
+    ],
+    closing:
+      "Entre o abandono e o retorno, queremos que você saiba que sempre poderá escolher voltar.",
+  },
 } as const;

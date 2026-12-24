@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { ReturnPrinciples } from "@/components/commitment/return-principles";
 import { commitmentSectionIds } from "@/config/routes";
 
 export function CommitmentReturn() {
@@ -54,6 +55,8 @@ export function CommitmentReturn() {
             className="object-cover object-center"
           />
         </div>
+
+        <ReturnPrinciples />
       </Container>
     </section>
   );

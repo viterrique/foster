@@ -51,6 +51,6 @@ export const institutionalNavigation = [
 ] as const satisfies readonly NavigationItem[];
 
 export const returnNavigation = {
-  label: "Solicitar devolução",
+  label: "Solicitar reacolhimento",
   href: routes.animalReturn,
 } as const satisfies NavigationItem;

@@ -3,8 +3,10 @@ import {
   ClipboardCheck,
   Clock3,
   Compass,
+  HandHeart,
   HeartHandshake,
   House,
+  Infinity,
   MessagesSquare,
   UsersRound,
   Wallet,
@@ -24,6 +26,8 @@ export type CommitmentTopic = CommitmentStep & {
 export type ScreeningCriterion = CommitmentTopic;
 
 export type InterviewTopic = CommitmentTopic;
+
+export type ReturnPrinciple = CommitmentTopic;
 
 export type ScreeningFAQItem = {
   id: string;
@@ -204,3 +208,27 @@ export const followUpSteps = [
       "Quando todos estiverem adaptados, nossos contatos serão mais espaçados. Ainda assim, queremos saber como vocês estão, celebrar cada aniversário e continuar disponíveis sempre que precisarem.",
   },
 ] as const satisfies readonly CommitmentStep[];
+
+export const returnPrinciples = [
+  {
+    id: "without-judgment",
+    title: "Sem julgamentos",
+    description:
+      "Respeitaremos sua história, sua privacidade e a dificuldade dessa decisão. Você poderá compartilhar seus motivos se desejar.",
+    icon: HeartHandshake,
+  },
+  {
+    id: "lifelong",
+    title: "Por toda a vida",
+    description:
+      "Nosso compromisso acompanhará cada animal vendido ou adotado no Foster, independentemente de sua idade ou condição de saúde.",
+    icon: Infinity,
+  },
+  {
+    id: "free-of-charge",
+    title: "Sem custos",
+    description:
+      "O reacolhimento definitivo será gratuito, sem taxas administrativas ou penalidades pela solicitação do retorno.",
+    icon: HandHeart,
+  },
+] as const satisfies readonly ReturnPrinciple[];

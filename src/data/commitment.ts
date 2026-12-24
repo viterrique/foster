@@ -12,6 +12,7 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react";
+import type { FAQItem } from "@/types/faq";
 
 export type CommitmentStep = {
   id: string;
@@ -150,7 +151,7 @@ export const screeningFAQ = [
     answer:
       "Sim, quando houver possibilidade de adequação. Sabemos que circunstâncias podem mudar e que muitas famílias precisam de tempo para se preparar. Reconhecemos o esforço de quem busca oferecer melhores condições de vida a um animal e estamos dispostos a realizar uma nova avaliação.",
   },
-] as const satisfies readonly ScreeningFAQItem[];
+] as const satisfies readonly FAQItem[];
 
 export const interviewTopics = [
   {
@@ -265,3 +266,54 @@ export const returnSteps = [
       "Cada animal receberá uma avaliação individual e terá o tempo necessário para se readaptar. Quando estiver preparado, poderá encontrar uma nova família por meio da adoção responsável. Até lá, continuará sob nossos cuidados.",
   },
 ] as const satisfies readonly CommitmentStep[];
+
+export const returnFAQ = [
+  {
+    id: "lifelong-return",
+    question: "Posso solicitar o reacolhimento mesmo depois de muitos anos?",
+    answer:
+      "Sim. Nosso compromisso permanecerá durante toda a vida dos animais vendidos ou adotados no Foster, independentemente do tempo que tenham passado com sua família.",
+  },
+  {
+    id: "return-reason",
+    question: "Preciso explicar o motivo da minha decisão?",
+    answer:
+      "Não. Compartilhar sua experiência poderá nos ajudar a compreender as necessidades do animal e aprimorar nosso trabalho, mas essa decisão será sempre sua.",
+  },
+  {
+    id: "return-cost",
+    question: "Existe algum custo para solicitar o reacolhimento?",
+    answer:
+      "O reacolhimento definitivo será gratuito. Não haverá taxas administrativas ou penalidades pela solicitação do retorno. Nossa equipe também ajudará a organizar o transporte do animal.",
+  },
+  {
+    id: "preventive-support",
+    question: "Posso pedir ajuda antes de decidir pelo reacolhimento?",
+    answer:
+      "Sim. Se desejar, poderemos conversar sobre as dificuldades que você está enfrentando e avaliar alternativas dentro das nossas possibilidades de atuação. Você poderá solicitar o reacolhimento mesmo que prefira não seguir essas alternativas.",
+  },
+  {
+    id: "special-needs",
+    question: "O Foster receberá animais idosos, doentes ou com dificuldades comportamentais?",
+    answer:
+      "Sim. Essas condições serão consideradas na preparação do retorno e na definição dos cuidados necessários. A idade, a condição de saúde ou o comportamento do animal não impedirão seu reacolhimento.",
+  },
+  {
+    id: "after-return",
+    question: "O que acontecerá com o animal depois do retorno?",
+    answer:
+      "Ele receberá cuidados e acompanhamento individualizados durante sua readaptação. Quando estiver preparado, poderá encontrar uma nova família por meio da adoção responsável. Se isso não acontecer, continuará sob nossos cuidados durante toda a sua vida. Nenhum animal reacolhido será colocado novamente à venda.",
+  },
+  {
+    id: "animal-updates",
+    question: "Poderei receber notícias depois do reacolhimento?",
+    answer:
+      "Sim. Se desejar, você poderá receber notícias enquanto o animal permanecer no Foster e ser informado quando ele encontrar uma nova família, respeitando a privacidade dos novos responsáveis.",
+  },
+  {
+    id: "purchase-refund",
+    question: "O reacolhimento de um animal adquirido no Foster gera reembolso?",
+    answer:
+      "O reacolhimento responsável tem como finalidade garantir a segurança e o bem-estar do animal. Sua realização não implica, por si só, o reembolso dos valores pagos na aquisição. Eventuais solicitações relacionadas à compra serão analisadas separadamente, respeitando os direitos assegurados pela legislação vigente.",
+  },
+] as const satisfies readonly FAQItem[];

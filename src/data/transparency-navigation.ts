@@ -42,7 +42,7 @@ const transparencyNavigationConfig = [
   {
     label: "Documentação",
     href: routes.transparencyDocuments,
-    enabled: false,
+    enabled: true,
   },
 ] as const satisfies readonly TransparencyNavigationItem[];
 

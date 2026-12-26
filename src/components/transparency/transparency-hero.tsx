@@ -1,8 +1,11 @@
 import Image from "next/image";
-import { Clock3 } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, Clock3 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { routes } from "@/config/routes";
 import { cn } from "@/lib/cn";
 
 export function TransparencyHero() {
@@ -40,6 +43,23 @@ export function TransparencyHero() {
             <Badge variant="default" size="md" icon={Clock3}>
               Projeto em fase de implantação
             </Badge>
+          </div>
+          <div className="mt-8">
+            <Link
+              href={routes.transparencyModel}
+              data-back-to-top-avoid
+              className={cn(
+                buttonVariants({
+                  variant: "primary",
+                  size: "lg",
+                }),
+                "w-full sm:w-auto",
+                "max-[360px]:px-4 max-[360px]:text-base",
+              )}
+            >
+              Entenda nosso modelo
+              <ArrowDown size={20} aria-hidden="true" />
+            </Link>
           </div>
         </div>
 

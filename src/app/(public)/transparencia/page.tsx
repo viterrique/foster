@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { SustainabilityModel } from "@/components/transparency/sustainability-model";
 import { TransparencyHero } from "@/components/transparency/transparency-hero";
 import { TransparencyNavigation } from "@/components/transparency/transparency-navigation";
 
@@ -14,6 +15,7 @@ export default function TransparencyPage() {
     <main>
       <TransparencyHero />
       <TransparencyNavigation />
+      <SustainabilityModel />
     </main>
   );
 }

@@ -12,7 +12,7 @@ const transparencyNavigationConfig = [
   {
     label: "Nosso modelo",
     href: routes.transparencyModel,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Destinação dos recursos",

@@ -1,10 +1,9 @@
-import { Download, FileClock, FileText } from "lucide-react";
+import { FileClock } from "lucide-react";
 
-import { buttonVariants } from "@/components/ui/button";
+import { DocumentDownloadItem } from "@/components/shared/document-download-item";
 import { EmptyState } from "@/components/ui/empty-state";
 import { accountabilityEmptyState } from "@/data/accountability";
 import { accountabilityReports } from "@/data/accountability-reports";
-import { cn } from "@/lib/cn";
 
 export function AccountabilityReports() {
   if (accountabilityReports.length === 0) {
@@ -37,44 +36,13 @@ export function AccountabilityReports() {
           const title = `${semester}º semestre de ${year}`;
 
           return (
-            <li
+            <DocumentDownloadItem
               key={`${year}-${semester}`}
-              data-back-to-top-avoid
-              className="flex flex-col gap-5 py-6 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex items-start gap-4">
-                <FileText
-                  size={32}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className="shrink-0 text-saddle-dark"
-                />
-
-                <div className="min-w-0">
-                  <h4 className="text-h4 text-balance text-forest">{title}</h4>
-
-                  <p className="mt-2 text-body text-muted">
-                    {period} de {year}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={file}
-                download
-                aria-label={`Baixar relatório do ${title} em PDF`}
-                className={cn(
-                  buttonVariants({
-                    variant: "primary",
-                    size: "md",
-                  }),
-                  "w-full shrink-0 sm:w-auto",
-                )}
-              >
-                <Download size={18} aria-hidden="true" />
-                Baixar PDF
-              </a>
-            </li>
+              title={title}
+              description={`${period} de ${year}`}
+              file={file}
+              downloadLabel={`Baixar PDF — Relatório do ${title}`}
+            />
           );
         })}
       </ul>

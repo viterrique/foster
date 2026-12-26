@@ -22,7 +22,7 @@ const transparencyNavigationConfig = [
   {
     label: "Reserva financeira",
     href: routes.transparencyFinancialReserve,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Meio ambiente",

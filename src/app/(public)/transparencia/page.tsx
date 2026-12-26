@@ -6,6 +6,7 @@ import { TransparencyNavigation } from "@/components/transparency/transparency-n
 import { ResourceAllocation } from "@/components/transparency/resource-allocation";
 import { FinancialReserve } from "@/components/transparency/financial-reserve";
 import { EnvironmentalSustainability } from "@/components/transparency/environmental-sustainability";
+import { Accountability } from "@/components/transparency/accountability";
 
 export const metadata: Metadata = {
   title: "Transparência | Canil Foster",
@@ -22,6 +23,7 @@ export default function TransparencyPage() {
       <ResourceAllocation />
       <FinancialReserve />
       <EnvironmentalSustainability />
+      <Accountability />
     </main>
   );
 }

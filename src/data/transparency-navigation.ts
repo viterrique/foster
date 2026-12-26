@@ -32,7 +32,7 @@ const transparencyNavigationConfig = [
   {
     label: "Prestação de contas",
     href: routes.transparencyAccountability,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Dúvidas frequentes",

@@ -74,8 +74,8 @@ export function AboutStory() {
           </p>
 
           <p>
-            É Gata quem acorda a família todas as manhãs e quem, ao final do dia, faz questão de
-            avisar que chegou a hora de dormir.
+            É Gata quem acorda a família todas as manhãs, quem, ao final do dia, faz questão de
+            avisar que chegou a hora de dormir e quem protege a casa na ausência dos outros.
           </p>
 
           <p>

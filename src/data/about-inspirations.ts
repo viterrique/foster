@@ -34,7 +34,7 @@ export const aboutInspirations = [
   },
   {
     name: "Gata",
-    caption: "A guardiã da rotina.",
+    caption: "A guardiã.",
     image: {
       src: "/images/about/inspirations/gata.webp",
       alt: "Representação ilustrativa de Gata, uma gata de pelagem mesclada sentada em um ambiente ensolarado.",

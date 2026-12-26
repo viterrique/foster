@@ -37,7 +37,7 @@ const transparencyNavigationConfig = [
   {
     label: "Dúvidas frequentes",
     href: routes.transparencyFAQ,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Documentação",

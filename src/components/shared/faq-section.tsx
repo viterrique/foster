@@ -29,6 +29,7 @@ export function FAQSection({
       className={cn("mt-12 border-t border-moss/25 pt-12 lg:mt-16 lg:pt-16", className)}
     >
       <SectionHeading
+        data-back-to-top-avoid
         as={headingAs}
         headingId={headingId}
         title={title}

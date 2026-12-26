@@ -10,6 +10,7 @@ export function TransparencyNavigation() {
     <PageNavigation
       ariaLabel="Navegação da página Transparência do Foster"
       items={transparencyNavigationItems}
+      desktopLayout="balanced"
     />
   );
 }

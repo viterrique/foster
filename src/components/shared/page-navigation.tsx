@@ -2,18 +2,24 @@ import { ArrowDown, ChevronDown, List } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import type { NavigationItem } from "@/data/navigation";
+import { cn } from "@/lib/cn";
+
 export type PageNavigationProps = {
   ariaLabel: string;
   title?: string;
   items: readonly NavigationItem[];
+  desktopLayout?: "default" | "balanced";
 };
 
 export function PageNavigation({
   ariaLabel,
   title = "Explore esta página",
   items,
+  desktopLayout = "default",
 }: PageNavigationProps) {
   if (items.length === 0) return null;
+
+  const isBalanced = desktopLayout === "balanced" && items.length === 7;
 
   return (
     <nav aria-label={ariaLabel} className="border-y border-forest/10 bg-sage">
@@ -23,13 +29,32 @@ export function PageNavigation({
             {title}
           </p>
 
-          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 xl:gap-x-8">
+          <ul
+            className={cn(
+              "mt-3 items-center gap-y-2",
+              isBalanced
+                ? "mx-auto grid max-w-5xl grid-cols-8 gap-x-2 xl:gap-x-4"
+                : "flex flex-wrap justify-center gap-x-6 xl:gap-x-8",
+            )}
+          >
             {items.map(({ label, href }) => (
-              <li key={href}>
+              <li
+                key={href}
+                className={cn(
+                  isBalanced && "col-span-2 flex justify-center [&:nth-child(5)]:col-start-2",
+                )}
+              >
                 <a
                   href={href}
                   data-back-to-top-avoid
-                  className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-forest transition-colors duration-200 ease-foster hover:text-saddle-dark hover:underline hover:underline-offset-4 focus-visible:outline-forest motion-reduce:transition-none xl:text-base"
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-sm",
+                    "text-sm font-semibold text-forest xl:text-base",
+                    "transition-colors duration-200 ease-foster",
+                    "hover:text-saddle-dark hover:underline hover:underline-offset-4",
+                    "focus-visible:outline-forest motion-reduce:transition-none",
+                    isBalanced && "justify-center text-center text-balance",
+                  )}
                 >
                   {label}
                 </a>
@@ -56,8 +81,9 @@ export function PageNavigation({
 
             <ChevronDown
               size={20}
+              strokeWidth={1.75}
               aria-hidden="true"
-              className="shrink-0 transition-transform duration-200 ease-foster group-open:rotate-180 motion-reduce:transition-none"
+              className="shrink-0 text-saddle-dark transition-transform duration-200 ease-foster group-open:rotate-180 motion-reduce:transition-none"
             />
           </summary>
 
@@ -69,9 +95,14 @@ export function PageNavigation({
                   data-back-to-top-avoid
                   className="flex min-h-12 items-center justify-between gap-4 rounded-sm py-3 text-base font-medium text-forest transition-colors duration-200 ease-foster hover:text-saddle-dark focus-visible:outline-forest motion-reduce:transition-none"
                 >
-                  {label}
+                  <span className="min-w-0 text-balance">{label}</span>
 
-                  <ArrowDown size={16} aria-hidden="true" className="shrink-0 text-saddle-dark" />
+                  <ArrowDown
+                    size={16}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                    className="shrink-0 text-saddle-dark"
+                  />
                 </a>
               </li>
             ))}

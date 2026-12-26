@@ -27,7 +27,7 @@ const transparencyNavigationConfig = [
   {
     label: "Meio ambiente",
     href: routes.transparencyEnvironment,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Prestação de contas",

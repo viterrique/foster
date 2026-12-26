@@ -13,7 +13,7 @@ import { TransparencyDocuments } from "@/components/transparency/transparency-do
 export const metadata: Metadata = {
   title: "Transparência | Canil Foster",
   description:
-    "Conheça o modelo de sustentabilidade do Canil Foster, a destinação planejada dos recursos da venda dos pastores-alemães e nosso compromisso com a transparência na gestão do canil e do abrigo.",
+    "Conheça os planos do Canil Foster para financiar o canil e o abrigo com a venda de pastores-alemães e publicar relatórios semestrais.",
 };
 
 export default function TransparencyPage() {

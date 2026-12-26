@@ -17,7 +17,7 @@ const transparencyNavigationConfig = [
   {
     label: "Destinação dos recursos",
     href: routes.transparencyResourceAllocation,
-    enabled: false,
+    enabled: true,
   },
   {
     label: "Reserva financeira",

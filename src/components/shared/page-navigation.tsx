@@ -1,9 +1,7 @@
 import { ArrowDown, ChevronDown, List } from "lucide-react";
-import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
 import type { NavigationItem } from "@/data/navigation";
-
 export type PageNavigationProps = {
   ariaLabel: string;
   title?: string;
@@ -28,13 +26,13 @@ export function PageNavigation({
           <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 xl:gap-x-8">
             {items.map(({ label, href }) => (
               <li key={href}>
-                <Link
+                <a
                   href={href}
                   data-back-to-top-avoid
                   className="inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-forest transition-colors duration-200 ease-foster hover:text-saddle-dark hover:underline hover:underline-offset-4 focus-visible:outline-forest motion-reduce:transition-none xl:text-base"
                 >
                   {label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -66,20 +64,15 @@ export function PageNavigation({
           <ul className="divide-y divide-forest/15 border-t border-forest/15 pb-3">
             {items.map(({ label, href }) => (
               <li key={href}>
-                <Link
+                <a
                   href={href}
                   data-back-to-top-avoid
                   className="flex min-h-12 items-center justify-between gap-4 rounded-sm py-3 text-base font-medium text-forest transition-colors duration-200 ease-foster hover:text-saddle-dark focus-visible:outline-forest motion-reduce:transition-none"
                 >
                   {label}
 
-                  <ArrowDown
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                    className="shrink-0 text-saddle-dark"
-                  />
-                </Link>
+                  <ArrowDown size={16} aria-hidden="true" className="shrink-0 text-saddle-dark" />
+                </a>
               </li>
             ))}
           </ul>

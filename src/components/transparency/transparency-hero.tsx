@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowDown, Clock3 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -45,7 +44,7 @@ export function TransparencyHero() {
             </Badge>
           </div>
           <div className="mt-8">
-            <Link
+            <a
               href={routes.transparencyModel}
               data-back-to-top-avoid
               className={cn(
@@ -59,7 +58,7 @@ export function TransparencyHero() {
             >
               Entenda nosso modelo
               <ArrowDown size={20} aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
 

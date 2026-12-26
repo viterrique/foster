@@ -65,7 +65,7 @@ export function TransparencyHero() {
         <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sage">
           <Image
             src="/images/transparency/hero.webp"
-            alt="Cuidadora do Foster preparando a alimentação de um pastor-alemão e de um cachorro acolhido nas instalações da instituição."
+            alt="Imagem conceitual de uma cuidadora preparando a alimentação de um pastor-alemão e de um cachorro acolhido nas instalações planejadas para o Foster."
             fill
             sizes="(min-width: 1280px) 584px, (min-width: 1024px) 46vw, 92vw"
             loading="eager"

@@ -12,7 +12,7 @@ export const sustainabilityModelItems = [
     id: "breeding",
     title: "Criação responsável",
     description:
-      "A criação e a venda responsável de pastores-alemães serão a principal fonte de recursos do Foster, respeitando a saúde, o temperamento e as necessidades individuais de cada animal.",
+      "A venda de pastores-alemães será a principal fonte de recursos do Foster. A criação responsável respeitará a saúde, o temperamento e as necessidades individuais de cada animal.",
     icon: Dog,
   },
   {

@@ -24,12 +24,12 @@ export function ResourceAllocation() {
         />
 
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-12 lg:gap-8">
-          {sustainabilityItems.map(({ id, title, detailedDescription, expenses, icon: Icon }) => (
+          {sustainabilityItems.map(({ id, title, expenses, icon: Icon }) => (
             <li
               key={id}
               className={cn(
                 "flex flex-col rounded-card border border-forest/10 bg-surface p-6 lg:p-8",
-                "md:row-span-3 md:grid md:grid-rows-subgrid md:gap-y-0",
+                "md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0",
               )}
             >
               <div data-back-to-top-avoid className="flex items-center gap-4">
@@ -39,13 +39,6 @@ export function ResourceAllocation() {
 
                 <h3 className="text-h4 text-balance text-forest">{title}</h3>
               </div>
-
-              <p
-                data-back-to-top-avoid
-                className="mt-5 text-body leading-relaxed text-pretty text-charcoal"
-              >
-                {detailedDescription}
-              </p>
 
               <div className="mt-6 border-t border-forest/10 pt-5">
                 <p data-back-to-top-avoid className="text-small font-semibold text-forest">

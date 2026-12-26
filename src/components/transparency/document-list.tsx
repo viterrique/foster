@@ -16,7 +16,7 @@ export function DocumentList() {
           icon={Files}
           title={transparencyDocumentsEmptyState.title}
           description={transparencyDocumentsEmptyState.description}
-          className="bg-ivory"
+          className="bg-ivory py-8 md:py-8"
         />
       </div>
     );

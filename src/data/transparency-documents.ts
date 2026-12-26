@@ -31,6 +31,5 @@ export const transparencyDocuments: readonly TransparencyDocument[] = [];
 
 export const transparencyDocumentsEmptyState = {
   title: "Ainda não há documentos publicados.",
-  description:
-    "O Foster está em fase de implantação. À medida que nossa estrutura for formalizada, os documentos institucionais destinados à consulta pública serão disponibilizados neste espaço.",
+  description: "Publicaremos os documentos à medida que o Foster for formalizado.",
 } as const;

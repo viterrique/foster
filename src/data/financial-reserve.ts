@@ -34,5 +34,5 @@ export const financialReserveItems = [
 export const financialReserveMessage = {
   title: "Preparados para receber de volta.",
   description:
-    "Nosso planejamento financeiro também deverá considerar a possibilidade de reacolhimento dos animais vendidos ou adotados pelo Foster, incluindo transporte, avaliação e os cuidados necessários para que possam recomeçar em segurança.",
+    "Nosso planejamento financeiro deverá prever os custos do reacolhimento de todos os animais vendidos ou adotados pelo Foster, incluindo transporte, avaliação e os cuidados necessários para que possam recomeçar em segurança.",
 } as const;

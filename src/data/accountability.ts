@@ -40,6 +40,5 @@ export const accountabilityItems = [
 
 export const accountabilityEmptyState = {
   title: "Ainda não há relatórios publicados.",
-  description:
-    "O Foster está em fase de implantação. Após o início das nossas atividades, os relatórios semestrais serão disponibilizados neste espaço para consulta pública.",
+  description: "O primeiro relatório será publicado após o início das atividades.",
 } as const;

@@ -3,26 +3,25 @@ import type { FAQItem } from "@/types/faq";
 export const transparencyFAQ = [
   {
     id: "sustainability-model",
-    question: "Por que o Foster pretende financiar um abrigo por meio da venda de cães?",
+    question: "Por que financiar o abrigo com a venda de cães?",
     answer:
       "A proposta surgiu da vontade de construir uma instituição capaz de acolher animais em situação de vulnerabilidade com maior autonomia financeira. A criação responsável de pastores-alemães será a principal fonte de recursos para manter o canil e o abrigo, reduzindo a dependência de campanhas e doações recorrentes.",
   },
   {
     id: "responsible-breeding",
-    question: "A criação responsável e a proteção animal podem coexistir?",
+    question: "Como conciliar criação e proteção animal?",
     answer:
-      "Acreditamos que sim, desde que o bem-estar dos animais seja prioridade em todas as decisões. Isso envolve respeitar os limites dos cães, oferecer acompanhamento adequado, selecionar famílias responsáveis e assumir o compromisso de receber de volta os animais que precisarem de reacolhimento.",
+      "Acreditamos que o bem-estar dos animais deve ser prioridade em todas as decisões. Isso envolve respeitar os limites dos cães, oferecer acompanhamento adequado, selecionar famílias responsáveis e assumir o compromisso de receber de volta os animais que precisarem de reacolhimento.",
   },
   {
     id: "resource-allocation",
-    question: "Todo o dinheiro das vendas será destinado aos animais?",
+    question: "Como o dinheiro das vendas será utilizado?",
     answer:
       "Os recursos serão destinados à manutenção e à continuidade das atividades do Foster. Isso inclui alimentação, saúde, infraestrutura, remuneração dos profissionais, despesas administrativas e formação de uma reserva financeira. Todas essas áreas contribuem para que possamos oferecer cuidados adequados aos animais.",
   },
   {
     id: "breeding-limits",
-    question:
-      "O que impede que dificuldades financeiras resultem na reprodução excessiva dos pastores?",
+    question: "Como evitar a reprodução excessiva em períodos de crise?",
     answer:
       "O bem-estar dos cães deverá orientar o planejamento das ninhadas, respeitando as condições de saúde de cada animal e as avaliações dos profissionais responsáveis. Dificuldades financeiras deverão ser enfrentadas por meio de planejamento, revisão de despesas e utilização responsável das reservas, sem comprometer a saúde dos animais.",
   },
@@ -34,7 +33,7 @@ export const transparencyFAQ = [
   },
   {
     id: "responsible-return",
-    question: "E se um animal do Foster precisar retornar quando o abrigo estiver lotado?",
+    question: "E se um animal precisar voltar com o abrigo lotado?",
     answer:
       "Nosso compromisso de reacolhimento permanecerá válido para todos os animais vendidos ou adotados pelo Foster. Nosso planejamento deverá contemplar essas situações, incluindo a possibilidade de recorrer a lares temporários previamente avaliados enquanto organizamos o atendimento necessário.",
   },
@@ -58,7 +57,7 @@ export const transparencyFAQ = [
   },
   {
     id: "financial-privacy",
-    question: "Por que algumas informações financeiras não serão divulgadas?",
+    question: "Por que alguns dados financeiros serão privados?",
     answer:
       "Queremos oferecer informações que permitam acompanhar o impacto do nosso trabalho e compreender como os recursos são utilizados. Ao mesmo tempo, preservaremos dados pessoais, informações de remuneração e determinados detalhes da gestão financeira, respeitando a privacidade das pessoas envolvidas e a segurança da instituição.",
   },

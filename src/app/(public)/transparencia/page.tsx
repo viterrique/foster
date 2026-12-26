@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { TransparencyHero } from "@/components/transparency/transparency-hero";
+import { TransparencyNavigation } from "@/components/transparency/transparency-navigation";
 
 export const metadata: Metadata = {
   title: "Transparência | Canil Foster",
@@ -12,6 +13,7 @@ export default function TransparencyPage() {
   return (
     <main>
       <TransparencyHero />
+      <TransparencyNavigation />
     </main>
   );
 }

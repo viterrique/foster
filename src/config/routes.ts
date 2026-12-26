@@ -28,6 +28,16 @@ export const commitmentSectionIds = {
   returnContact: "contato-reacolhimento",
 } as const;
 
+export const transparencySectionIds = {
+  model: "modelo-de-sustentabilidade",
+  resourceAllocation: "destinacao-dos-recursos",
+  financialReserve: "reserva-financeira",
+  environment: "sustentabilidade-ambiental",
+  accountability: "prestacao-de-contas",
+  faq: "duvidas-frequentes",
+  documents: "documentacao",
+} as const;
+
 export const routes = {
   ...paths,
 
@@ -53,6 +63,14 @@ export const routes = {
   commitmentInterview: `${paths.commitment}#${commitmentSectionIds.interview}`,
   commitmentFollowUp: `${paths.commitment}#${commitmentSectionIds.followUp}`,
   commitmentReturnContact: `${paths.commitment}#${commitmentSectionIds.returnContact}`,
+
+  transparencyModel: `${paths.transparency}#${transparencySectionIds.model}`,
+  transparencyResourceAllocation: `${paths.transparency}#${transparencySectionIds.resourceAllocation}`,
+  transparencyFinancialReserve: `${paths.transparency}#${transparencySectionIds.financialReserve}`,
+  transparencyEnvironment: `${paths.transparency}#${transparencySectionIds.environment}`,
+  transparencyAccountability: `${paths.transparency}#${transparencySectionIds.accountability}`,
+  transparencyFAQ: `${paths.transparency}#${transparencySectionIds.faq}`,
+  transparencyDocuments: `${paths.transparency}#${transparencySectionIds.documents}`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

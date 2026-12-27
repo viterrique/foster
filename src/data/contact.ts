@@ -1,21 +1,47 @@
-export type ContactInfo = {
-  whatsapp: string | null;
-  email: string | null;
-  location: string | null;
-};
+import type { ContactChannelConfig, ContactInfo, SocialNetwork } from "@/types/contact";
 
-export type SocialNetwork = {
-  name: string;
-  href: string;
-};
+export const contactConfig = {
+  channels: {
+    whatsapp: {
+      status: "preparing",
+      value: null,
+    },
 
-export const contactInfo: ContactInfo = {
-  whatsapp: null,
-  email: null,
+    email: {
+      status: "preparing",
+      value: null,
+    },
+
+    instagram: {
+      status: "preparing",
+      value: null,
+    },
+  },
+
   location: null,
-};
+} as const satisfies ContactInfo;
 
 export const socialNetworks: readonly SocialNetwork[] = [];
+
+function getAvailableContactValue(channel: ContactChannelConfig): string | null {
+  if (channel.status !== "available") {
+    return null;
+  }
+
+  return channel.value.trim() || null;
+}
+
+/**
+ * Compatibilidade temporária com os consumidores da estrutura anterior.
+ * Remover após a migração para a resolução de canais da CF-092.
+ */
+export const contactInfo = {
+  whatsapp: getAvailableContactValue(contactConfig.channels.whatsapp),
+
+  email: getAvailableContactValue(contactConfig.channels.email),
+
+  location: contactConfig.location,
+} as const;
 
 export const contactLinks = {
   whatsapp: contactInfo.whatsapp ? `https://wa.me/${contactInfo.whatsapp}` : null,

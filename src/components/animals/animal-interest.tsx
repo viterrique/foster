@@ -4,9 +4,10 @@ import { ArrowRight, ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-re
 import { buttonVariants } from "@/components/ui/button";
 import { routes } from "@/config/routes";
 import { getAnimalInterestLinks, getAnimalInterestPurpose } from "@/lib/animal-interest";
-
 import { getContactPurpose, getContactUnavailableLabel } from "@/lib/contact";
+import { getAnimalInstagramGuidance } from "@/lib/contact-messages";
 import { cn } from "@/lib/cn";
+
 import type { Animal } from "@/types/animal";
 
 export type AnimalInterestProps = {
@@ -124,6 +125,8 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
 
   const isInstagramPrimary = !(interestLinks.whatsapp || interestLinks.email);
 
+  const instagramGuidance = getAnimalInstagramGuidance(animal);
+
   return (
     <section>
       <h2 data-back-to-top-avoid className="text-h4 text-heading">
@@ -199,8 +202,11 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
 
       {interestLinks.instagram && (
         <p data-back-to-top-avoid className="mt-3 text-small text-muted">
-          Ao conversar pelo Instagram, informe o nome <strong>{animal.name}</strong> e o código{" "}
-          <strong className="wrap-anywhere">{animal.id}</strong>.
+          {instagramGuidance.introduction}
+          <strong className="wrap-anywhere">{instagramGuidance.name}</strong>
+          {instagramGuidance.separator}
+          <strong className="wrap-anywhere">{instagramGuidance.id}</strong>
+          {instagramGuidance.ending}
         </p>
       )}
 

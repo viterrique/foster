@@ -93,3 +93,11 @@ export type SocialNetwork = {
   name: string;
   href: string;
 };
+
+export type ContactMessage = {
+  subject: string;
+  message: string;
+  instagramGuidance: string;
+};
+
+export type ContactMessages = Record<ContactPurpose, ContactMessage>;

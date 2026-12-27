@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Clock3, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { routes } from "@/config/routes";
-import { contactLinks } from "@/data/contact";
-import { getAnimalInterestUrl } from "@/lib/animal-interest";
-import { canExpressInterest } from "@/lib/animals";
+import { getAnimalInterestLinks, getAnimalInterestPurpose } from "@/lib/animal-interest";
+
+import { getContactPurpose, getContactUnavailableLabel } from "@/lib/contact";
 import { cn } from "@/lib/cn";
 import type { Animal } from "@/types/animal";
 
@@ -24,7 +24,7 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
     const catalogLabel = isSale ? "Conhecer outros pastores" : "Conhecer outros animais";
 
     return (
-      <section className="rounded-card bg-sage p-6">
+      <section data-back-to-top-avoid className="rounded-card bg-sage p-6">
         <div className="flex items-start gap-3">
           <Clock3
             size={24}
@@ -61,15 +61,31 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
     );
   }
 
-  if (!canExpressInterest(animal)) {
+  const interestLinks = getAnimalInterestLinks(animal);
+
+  if (!interestLinks) {
     return null;
   }
 
-  const interestUrl = getAnimalInterestUrl(animal, contactLinks.whatsapp);
+  const purpose = getContactPurpose(getAnimalInterestPurpose(animal));
 
-  if (!interestUrl) {
+  if (purpose.status === "closed") {
+    return null;
+  }
+
+  const hasInterestLinks = Boolean(
+    interestLinks.whatsapp || interestLinks.email || interestLinks.instagram,
+  );
+
+  if (!hasInterestLinks) {
+    const isPreparing = purpose.status === "preparing";
+
+    const unavailableLabel = isPreparing
+      ? "Atendimento em preparação"
+      : getContactUnavailableLabel(purpose);
+
     return (
-      <section className="rounded-card bg-sage p-6">
+      <section data-back-to-top-avoid className="rounded-card bg-sage p-6">
         <div className="flex items-start gap-3">
           <Clock3
             size={24}
@@ -78,59 +94,117 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
             className="shrink-0 text-forest"
           />
 
-          <h2 className="text-h4 text-forest">Atendimento em preparação</h2>
+          <h2 className="text-h4 text-forest">{unavailableLabel}</h2>
         </div>
 
-        <p className="mt-4 text-body text-charcoal">
-          Estamos preparando nossos canais oficiais para receber manifestações de interesse{" "}
-          {isSale ? `em conhecer ${animal.name}.` : `na adoção de ${animal.name}.`}
-        </p>
+        {isPreparing ? (
+          <>
+            <p className="mt-4 text-body text-charcoal">
+              Estamos preparando nossos canais oficiais para receber manifestações de interesse{" "}
+              {isSale ? `em conhecer ${animal.name}.` : `na adoção de ${animal.name}.`}
+            </p>
 
-        <p className="mt-3 text-body text-charcoal">
-          Em breve, você poderá conversar diretamente com nossa equipe e esclarecer suas dúvidas
-          sobre o processo de {process} responsável.
-        </p>
+            <p className="mt-3 text-body text-charcoal">
+              Em breve, você poderá conversar diretamente com nossa equipe e esclarecer suas dúvidas
+              sobre o processo de {process} responsável.
+            </p>
+          </>
+        ) : (
+          <p className="mt-4 text-body text-charcoal">
+            {purpose.status === "unavailable"
+              ? purpose.reason
+              : "No momento, nossos canais de atendimento não estão disponíveis para receber manifestações de interesse. Por favor, tente novamente mais tarde."}
+          </p>
+        )}
       </section>
     );
   }
 
   const title = isSale ? `Quer conhecer ${animal.name}?` : `Gostaria de adotar ${animal.name}?`;
 
-  const actionLabel = isSale ? "Manifestar interesse" : "Tenho interesse na adoção";
+  const isInstagramPrimary = !(interestLinks.whatsapp || interestLinks.email);
 
   return (
     <section>
-      <h2 className="text-h4 text-heading">{title}</h2>
+      <h2 data-back-to-top-avoid className="text-h4 text-heading">
+        {title}
+      </h2>
 
-      <p className="mt-3 text-body text-muted">
+      <p data-back-to-top-avoid className="mt-3 text-body text-muted">
         Converse com nossa equipe para saber mais sobre {animal.name} e entender como funciona o
         processo de {process} responsável.
       </p>
 
-      <a
-        href={interestUrl}
-        data-back-to-top-avoid
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn(
-          buttonVariants({
-            variant: "primary",
-            size: "lg",
-          }),
-          "mt-6 w-full",
+      <div className="mt-6 flex flex-col gap-3">
+        {interestLinks.whatsapp && (
+          <a
+            href={interestLinks.whatsapp}
+            data-back-to-top-avoid
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({
+                variant: "primary",
+                size: "lg",
+              }),
+              "w-full",
+            )}
+          >
+            <MessageCircle size={20} aria-hidden="true" />
+            Conversar pelo WhatsApp
+            <span className="sr-only">{` sobre ${animal.name} (abre em nova aba)`}</span>
+          </a>
         )}
-      >
-        <MessageCircle size={20} aria-hidden="true" />
 
-        {actionLabel}
+        {interestLinks.email && (
+          <a
+            href={interestLinks.email}
+            data-back-to-top-avoid
+            className={cn(
+              buttonVariants({
+                variant: interestLinks.whatsapp ? "secondary" : "primary",
+                size: interestLinks.whatsapp ? "md" : "lg",
+              }),
+              "w-full",
+            )}
+          >
+            <Mail size={20} aria-hidden="true" />
+            Enviar e-mail
+            <span className="sr-only">{` sobre ${animal.name}`}</span>
+          </a>
+        )}
 
-        <span className="sr-only">
-          {isSale ? ` em conhecer ${animal.name}` : ` de ${animal.name}`} pelo WhatsApp (abre em
-          nova aba)
-        </span>
-      </a>
+        {interestLinks.instagram && (
+          <a
+            href={interestLinks.instagram}
+            data-back-to-top-avoid
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              buttonVariants({
+                variant: isInstagramPrimary ? "primary" : "secondary",
+                size: isInstagramPrimary ? "lg" : "md",
+              }),
+              "w-full",
+            )}
+          >
+            <ArrowUpRight size={20} aria-hidden="true" />
+            Acessar o Instagram
+            <span className="sr-only">
+              {` para conversar sobre ${animal.name} (abre em nova aba)`}
+            </span>
+          </a>
+        )}
+      </div>
 
-      <p className="mt-4 text-small text-muted">
+      {interestLinks.instagram && (
+        <p data-back-to-top-avoid className="mt-3 text-small text-muted">
+          Ao conversar pelo Instagram, informe o nome <strong>{animal.name}</strong> e o código{" "}
+          <strong className="wrap-anywhere">{animal.id}</strong>.
+        </p>
+      )}
+
+      <p data-back-to-top-avoid className="mt-4 text-small text-muted">
         {!isSale && <>Todas as adoções passam por triagem, entrevista e acompanhamento. </>}O
         primeiro contato não representa uma reserva ou compromisso de {process}.
       </p>

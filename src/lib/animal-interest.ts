@@ -1,5 +1,15 @@
 import { canExpressInterest } from "@/lib/animals";
+import { getContactChannels } from "@/lib/contact";
+import { getContactLinks } from "@/lib/contact-links";
+
 import type { Animal } from "@/types/animal";
+import type { ContactLinks, ContactPurpose } from "@/types/contact";
+
+type AnimalInterestPurpose = Extract<ContactPurpose, "acquisition" | "adoption">;
+
+export function getAnimalInterestPurpose(animal: Animal): AnimalInterestPurpose {
+  return animal.purpose === "sale" ? "acquisition" : "adoption";
+}
 
 export function getAnimalInterestMessage(animal: Animal): string {
   const process = animal.purpose === "sale" ? "aquisição responsável" : "adoção responsável";
@@ -15,14 +25,23 @@ export function getAnimalInterestMessage(animal: Animal): string {
   ].join("\n");
 }
 
-export function getAnimalInterestUrl(animal: Animal, whatsappUrl: string | null): string | null {
-  if (!canExpressInterest(animal) || !whatsappUrl) {
+export function getAnimalInterestSubject(animal: Animal): string {
+  const process = animal.purpose === "sale" ? "aquisição" : "adoção";
+
+  return `Interesse em ${process} responsável — ${animal.name} (${animal.id})`;
+}
+
+export function getAnimalInterestLinks(animal: Animal): ContactLinks | null {
+  if (!canExpressInterest(animal)) {
     return null;
   }
 
-  const url = new URL(whatsappUrl);
+  const purpose = getAnimalInterestPurpose(animal);
 
-  url.searchParams.set("text", getAnimalInterestMessage(animal));
+  const channels = getContactChannels(purpose);
 
-  return url.toString();
+  return getContactLinks(channels, {
+    message: getAnimalInterestMessage(animal),
+    subject: getAnimalInterestSubject(animal),
+  });
 }

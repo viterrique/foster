@@ -35,7 +35,7 @@ export function AnimalProfile({ animal, backHref, backLabel, actions }: AnimalPr
         <div className="min-w-0">
           <AnimalDetails animal={animal} />
 
-          {actions && <div className="mt-8 border-t border-sage pt-8">{actions}</div>}
+          {actions && <div className="mt-8 border-t border-sage pt-8 empty:hidden">{actions}</div>}
         </div>
       </article>
     </Container>

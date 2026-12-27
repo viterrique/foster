@@ -1,4 +1,5 @@
-import type { ContactChannelConfig, ContactInfo, SocialNetwork } from "@/types/contact";
+import { getAvailableContactValue } from "@/lib/contact-channel";
+import type { ContactInfo, SocialNetwork } from "@/types/contact";
 
 export const contactConfig = {
   channels: {
@@ -22,14 +23,6 @@ export const contactConfig = {
 } as const satisfies ContactInfo;
 
 export const socialNetworks: readonly SocialNetwork[] = [];
-
-function getAvailableContactValue(channel: ContactChannelConfig): string | null {
-  if (channel.status !== "available") {
-    return null;
-  }
-
-  return channel.value.trim() || null;
-}
 
 /**
  * Compatibilidade temporária com os consumidores da estrutura anterior.

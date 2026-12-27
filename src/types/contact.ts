@@ -47,6 +47,8 @@ export type ContactChannels = Record<ContactChannel, ContactChannelConfig>;
 
 export type SpecializedContactChannels = Partial<ContactChannels>;
 
+export type ResolvedContactChannels = Record<ContactChannel, string | null>;
+
 export type ContactInfo = {
   channels: ContactChannels;
   location: string | null;

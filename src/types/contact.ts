@@ -1,0 +1,91 @@
+export type ContactChannel = "whatsapp" | "email" | "instagram";
+
+export type ContactStatus = "preparing" | "available" | "unavailable" | "closed";
+
+export type ContactPurpose =
+  | "acquisition"
+  | "adoption"
+  | "followUp"
+  | "return"
+  | "guidance"
+  | "rescue"
+  | "visit"
+  | "partnership"
+  | "donation"
+  | "careers"
+  | "feedback"
+  | "general";
+
+export type PreparingContactChannel = {
+  status: "preparing";
+  value: null;
+};
+
+export type AvailableContactChannel = {
+  status: "available";
+  value: string;
+};
+
+export type UnavailableContactChannel = {
+  status: "unavailable";
+  value: string;
+  reason?: string;
+};
+
+export type ClosedContactChannel = {
+  status: "closed";
+  value: null;
+};
+
+export type ContactChannelConfig =
+  | PreparingContactChannel
+  | AvailableContactChannel
+  | UnavailableContactChannel
+  | ClosedContactChannel;
+
+export type ContactChannels = Record<ContactChannel, ContactChannelConfig>;
+
+export type SpecializedContactChannels = Partial<ContactChannels>;
+
+export type ContactInfo = {
+  channels: ContactChannels;
+  location: string | null;
+};
+
+export type PreparingContactPurpose = {
+  status: "preparing";
+  channels?: never;
+};
+
+export type AvailableContactPurpose = {
+  status: "available";
+  channels?: SpecializedContactChannels;
+};
+
+export type UnavailableContactPurpose = {
+  status: "unavailable";
+  reason: string;
+  channels?: SpecializedContactChannels;
+};
+
+export type ClosedContactPurpose = {
+  status: "closed";
+  channels?: never;
+};
+
+export type ContactPurposeConfig =
+  | PreparingContactPurpose
+  | AvailableContactPurpose
+  | UnavailableContactPurpose
+  | ClosedContactPurpose;
+
+export type ReturnContactPurposeConfig = PreparingContactPurpose | AvailableContactPurpose;
+
+export type ContactPurposes = Record<Exclude<ContactPurpose, "return">, ContactPurposeConfig> & {
+  return: ReturnContactPurposeConfig;
+};
+
+export type SocialNetwork = {
+  name: string;
+  href: string;
+};

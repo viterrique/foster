@@ -7,7 +7,8 @@ import { FooterContact, getFooterContactData } from "@/components/layout/footer-
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
-import { footerNavigation, institutionalNavigation, returnNavigation } from "@/data/navigation";
+import { footerNavigation, institutionalNavigation } from "@/data/navigation";
+import { returnNavigation } from "@/data/return-navigation";
 import { cn } from "@/lib/cn";
 import { routes } from "@/config/routes";
 

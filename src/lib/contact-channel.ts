@@ -1,9 +1,14 @@
-import type { ContactChannelConfig } from "@/types/contact";
+import { normalizeContactValue } from "@/lib/contact-validators";
 
-export function getAvailableContactValue(channel?: ContactChannelConfig): string | null {
-  if (channel?.status !== "available") {
+import type { ContactChannel, ContactChannelConfig } from "@/types/contact";
+
+export function getAvailableContactValue(
+  channel: ContactChannel,
+  config?: ContactChannelConfig,
+): string | null {
+  if (config?.status !== "available") {
     return null;
   }
 
-  return channel.value.trim() || null;
+  return normalizeContactValue(channel, config.value);
 }

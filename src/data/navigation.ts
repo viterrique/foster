@@ -1,5 +1,4 @@
 import { routes, type AppRoute } from "@/config/routes";
-import { returnContactData } from "@/lib/return-contact";
 
 export type NavigationItem = {
   label: string;
@@ -54,22 +53,3 @@ export const institutionalNavigation = [
     href: routes.privacy,
   },
 ] as const satisfies readonly NavigationItem[];
-
-const returnNavigationByState = {
-  preparing: {
-    label: "Conhecer o reacolhimento",
-    href: routes.animalReturn,
-  },
-
-  available: {
-    label: "Solicitar reacolhimento",
-    href: routes.commitmentReturnContact,
-  },
-
-  unavailable: {
-    label: "Consultar orientações",
-    href: routes.commitmentReturnContact,
-  },
-} as const satisfies Record<typeof returnContactData.state, NavigationItem>;
-
-export const returnNavigation = returnNavigationByState[returnContactData.state];

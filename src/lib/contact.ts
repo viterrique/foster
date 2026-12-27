@@ -9,6 +9,7 @@ import type {
   ContactPurposeConfig,
   ContactPurposes,
   ResolvedContactChannels,
+  ContactChannel,
 } from "@/types/contact";
 
 export function getContactPurpose(
@@ -19,11 +20,13 @@ export function getContactPurpose(
 }
 
 export function resolveContactChannel(
+  channel: ContactChannel,
   institutionalChannel: ContactChannelConfig,
   specializedChannel?: ContactChannelConfig,
 ): string | null {
   return (
-    getAvailableContactValue(specializedChannel) ?? getAvailableContactValue(institutionalChannel)
+    getAvailableContactValue(channel, specializedChannel) ??
+    getAvailableContactValue(channel, institutionalChannel)
   );
 }
 
@@ -43,11 +46,19 @@ export function getContactChannels(
   }
 
   return {
-    whatsapp: resolveContactChannel(institutionalChannels.whatsapp, config.channels?.whatsapp),
+    whatsapp: resolveContactChannel(
+      "whatsapp",
+      institutionalChannels.whatsapp,
+      config.channels?.whatsapp,
+    ),
 
-    email: resolveContactChannel(institutionalChannels.email, config.channels?.email),
+    email: resolveContactChannel("email", institutionalChannels.email, config.channels?.email),
 
-    instagram: resolveContactChannel(institutionalChannels.instagram, config.channels?.instagram),
+    instagram: resolveContactChannel(
+      "instagram",
+      institutionalChannels.instagram,
+      config.channels?.instagram,
+    ),
   };
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, HeartHandshake } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
-import { returnNavigation } from "@/data/navigation";
+import { returnNavigation } from "@/data/return-navigation";
 import { returnContactData } from "@/lib/return-contact";
 import { cn } from "@/lib/cn";
 

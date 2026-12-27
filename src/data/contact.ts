@@ -1,4 +1,3 @@
-import { getAvailableContactValue } from "@/lib/contact-channel";
 import type { ContactInfo, SocialNetwork } from "@/types/contact";
 
 export const contactConfig = {
@@ -23,26 +22,6 @@ export const contactConfig = {
 } as const satisfies ContactInfo;
 
 export const socialNetworks: readonly SocialNetwork[] = [];
-
-/**
- * Compatibilidade temporária com os consumidores da estrutura anterior.
- * Remover após a migração para a resolução de canais da CF-092.
- */
-export const contactInfo = {
-  whatsapp: getAvailableContactValue(contactConfig.channels.whatsapp),
-
-  email: getAvailableContactValue(contactConfig.channels.email),
-
-  location: contactConfig.location,
-} as const;
-
-export const contactLinks = {
-  whatsapp: contactInfo.whatsapp ? `https://wa.me/${contactInfo.whatsapp}` : null,
-
-  email: contactInfo.email ? `mailto:${contactInfo.email}` : null,
-} as const;
-
-export const hasDirectContact = Boolean(contactLinks.whatsapp || contactLinks.email);
 
 export const returnContactConfig = {
   subject: "Solicitação de reacolhimento responsável",

@@ -3,7 +3,7 @@ import { HeartHandshake } from "lucide-react";
 
 import { FooterLinks } from "@/components/layout/footer-links";
 import { FooterSection } from "@/components/layout/footer-section";
-import { FooterContact } from "@/components/layout/footer-contact";
+import { FooterContact, getFooterContactData } from "@/components/layout/footer-contact";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -12,11 +12,27 @@ import { cn } from "@/lib/cn";
 import { routes } from "@/config/routes";
 
 export function Footer() {
+  const contactData = getFooterContactData();
+
+  const hasContactSection = contactData !== null;
   return (
     <footer className="bg-forest text-ivory">
       <Container>
-        <div className="grid grid-cols-1 gap-0 pt-12 md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-4">
-          <div className="flex flex-col items-center gap-5 pb-10 text-center md:items-start md:pb-0 md:text-left">
+        <div
+          className={cn(
+            "grid grid-cols-1 gap-0 pt-12",
+            "md:grid-cols-2 md:gap-10 md:py-16",
+            hasContactSection ? "lg:grid-cols-4" : "lg:grid-cols-3",
+          )}
+        >
+          <div
+            className={cn(
+              "flex flex-col items-center gap-5 pb-10 text-center md:pb-0",
+              hasContactSection
+                ? "md:items-start md:text-left"
+                : "md:max-lg:col-span-2 lg:items-start lg:text-left",
+            )}
+          >
             <Link
               href={routes.home}
               aria-label="Canil Foster — Página inicial"
@@ -42,11 +58,13 @@ export function Footer() {
             </FooterSection>
           </nav>
 
-          <div>
-            <FooterSection title="Contato">
-              <FooterContact />
-            </FooterSection>
-          </div>
+          {contactData && (
+            <div className="min-w-0">
+              <FooterSection title="Contato">
+                <FooterContact data={contactData} />
+              </FooterSection>
+            </div>
+          )}
         </div>
 
         <section

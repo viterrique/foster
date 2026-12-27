@@ -75,3 +75,17 @@ export function hasReturnContactIssue(
 
   return !isContactPurposeAvailable("return", purposes, institutionalChannels);
 }
+
+export function getContactUnavailableLabel(config: ContactPurposeConfig): string | null {
+  switch (config.status) {
+    case "preparing":
+      return "Canais de atendimento em preparação";
+
+    case "available":
+    case "unavailable":
+      return "Atendimento temporariamente indisponível";
+
+    case "closed":
+      return null;
+  }
+}

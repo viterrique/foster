@@ -1,16 +1,36 @@
-import { Clock3, Mail, MessageCircle, MessageCircleHeart } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MessageCircle, MessageCircleHeart } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { contactLinks, hasDirectContact } from "@/data/contact";
 import { cn } from "@/lib/cn";
+import {
+  getContactChannels,
+  getContactPurpose,
+  getContactUnavailableLabel,
+  hasContactChannels,
+} from "@/lib/contact";
+import { getContactLinks } from "@/lib/contact-links";
 
 const contactQuestion =
   "Quer conhecer nossos pastores, adotar um amigo ou saber mais sobre as iniciativas do Foster?";
 
 export function ContactCTA() {
+  const purpose = getContactPurpose("general");
+
+  const channels = getContactChannels("general");
+
+  const contactLinks = getContactLinks(channels);
+
+  const hasDirectContact = hasContactChannels(channels);
+
+  const unavailableLabel = hasDirectContact ? null : getContactUnavailableLabel(purpose);
+
+  if (purpose.status === "closed") {
+    return null;
+  }
+
   const description = hasDirectContact
     ? `${contactQuestion} Estamos aqui para conversar com você.`
     : contactQuestion;
@@ -74,11 +94,42 @@ export function ContactCTA() {
                   Enviar e-mail
                 </a>
               )}
+
+              {contactLinks.instagram && (
+                <a
+                  href={contactLinks.instagram}
+                  data-back-to-top-avoid
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    buttonVariants({
+                      variant:
+                        contactLinks.whatsapp || contactLinks.email ? "secondary" : "primary",
+                      size: "md",
+                    }),
+                    "w-full sm:w-auto",
+                  )}
+                >
+                  <ArrowUpRight size={20} aria-hidden="true" />
+                  Acessar o Instagram
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              )}
             </div>
           ) : (
-            <Badge variant="default" size="md" icon={Clock3}>
-              Canais de atendimento em preparação
-            </Badge>
+            <div className="flex flex-col items-center gap-4">
+              {unavailableLabel && (
+                <Badge variant="default" size="md" icon={Clock3}>
+                  {unavailableLabel}
+                </Badge>
+              )}
+
+              {purpose.status === "unavailable" && (
+                <p data-back-to-top-avoid className="max-w-reading text-pretty text-muted">
+                  {purpose.reason}
+                </p>
+              )}
+            </div>
           )}
         </div>
       </Container>

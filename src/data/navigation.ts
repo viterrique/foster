@@ -31,7 +31,7 @@ export const mainNavigation = [
 
 export const contactNavigation = {
   label: "Fale conosco",
-  href: routes.homeContact,
+  href: routes.contact,
 } as const satisfies NavigationItem;
 
 export const footerNavigation = mainNavigation.filter(({ href }) => href !== routes.commitment);
@@ -44,6 +44,10 @@ export const institutionalNavigation = [
   {
     label: "Transparência",
     href: routes.transparency,
+  },
+  {
+    label: "Contato",
+    href: routes.contact,
   },
   {
     label: "Política de Privacidade",

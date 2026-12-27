@@ -1,7 +1,5 @@
 export type ContactChannel = "whatsapp" | "email" | "instagram";
 
-export type ContactStatus = "preparing" | "available" | "unavailable" | "closed";
-
 export type ContactPurpose =
   | "acquisition"
   | "adoption"
@@ -42,6 +40,8 @@ export type ContactChannelConfig =
   | AvailableContactChannel
   | UnavailableContactChannel
   | ClosedContactChannel;
+
+export type ContactStatus = ContactChannelConfig["status"];
 
 export type ContactChannels = Record<ContactChannel, ContactChannelConfig>;
 

@@ -93,7 +93,7 @@ export function ReturnContact() {
 
           {data.links.instagram && (
             <p className="mt-4 max-w-reading text-small text-pretty text-muted">
-              {returnContactConfig.instagramGuidance}
+              {data.instagramGuidance}
             </p>
           )}
         </>

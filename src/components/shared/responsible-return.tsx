@@ -3,13 +3,22 @@ import { ArrowRight, HeartHandshake } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { returnNavigation } from "@/data/navigation";
-import { hasReturnContact } from "@/data/contact";
+import { returnContactData } from "@/lib/return-contact";
 import { cn } from "@/lib/cn";
 
 export type ResponsibleReturnProps = {
   className?: string;
   showAction?: boolean;
 };
+
+const returnMessages = {
+  preparing: "Conheça nosso compromisso e entenda como funcionará o reacolhimento responsável.",
+
+  available: "Converse conosco. Juntos, encontraremos a melhor forma de recebê-lo de volta.",
+
+  unavailable:
+    "Nosso compromisso permanece. Consulte as orientações para o reacolhimento responsável.",
+} as const;
 
 export function ResponsibleReturn({ className, showAction = true }: ResponsibleReturnProps) {
   return (
@@ -39,9 +48,7 @@ export function ResponsibleReturn({ className, showAction = true }: ResponsibleR
 
           {showAction && (
             <p className="mt-4 text-body font-semibold text-forest">
-              {hasReturnContact
-                ? "Converse conosco. Juntos, encontraremos a melhor forma de recebê-lo de volta."
-                : "Conheça nosso compromisso e entenda como funcionará o reacolhimento responsável."}
+              {returnMessages[returnContactData.state]}
             </p>
           )}
 

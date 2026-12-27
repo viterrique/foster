@@ -1,24 +1,45 @@
-import { contactLinks, hasReturnContact, returnContactConfig } from "@/data/contact";
+import { returnContactConfig } from "@/data/contact";
+import { contactPurposes } from "@/data/contact-purposes";
+import { getContactChannels } from "@/lib/contact";
+import { getContactLinks } from "@/lib/contact-links";
 
-export function getReturnWhatsAppUrl(): string | null {
-  if (!hasReturnContact || !contactLinks.whatsapp) {
-    return null;
+import type { ContactChannels, ContactPurposes } from "@/types/contact";
+
+export function getReturnContactData(
+  purposes: ContactPurposes = contactPurposes,
+  institutionalChannels?: ContactChannels,
+) {
+  if (purposes.return.status === "preparing") {
+    return {
+      state: "preparing",
+      message: returnContactConfig.preparingMessage,
+      label: returnContactConfig.preparingLabel,
+    } as const;
   }
 
-  const url = new URL(contactLinks.whatsapp);
+  const channels = getContactChannels("return", purposes, institutionalChannels);
 
-  url.searchParams.set("text", returnContactConfig.message);
+  const links = getContactLinks(channels, {
+    message: returnContactConfig.message,
+    subject: returnContactConfig.subject,
+  });
 
-  return url.toString();
-}
+  const hasLinks = Boolean(links.whatsapp || links.email || links.instagram);
 
-export function getReturnEmailUrl(): string | null {
-  if (!hasReturnContact || !contactLinks.email) {
-    return null;
+  if (!hasLinks) {
+    return {
+      state: "unavailable",
+      message: returnContactConfig.unavailableMessage,
+      label: returnContactConfig.unavailableLabel,
+    } as const;
   }
 
-  const subject = encodeURIComponent(returnContactConfig.subject);
-  const body = encodeURIComponent(returnContactConfig.message);
-
-  return `${contactLinks.email}?subject=${subject}&body=${body}`;
+  return {
+    state: "available",
+    links,
+  } as const;
 }
+
+export const returnContactData = getReturnContactData();
+
+export const hasReturnContact = returnContactData.state === "available";

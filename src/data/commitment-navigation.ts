@@ -1,5 +1,5 @@
 import { routes, type AppRoute } from "@/config/routes";
-import { hasReturnContact } from "@/data/contact";
+import { hasReturnContact } from "@/lib/return-contact";
 
 type CommitmentAnchorRoute = Extract<AppRoute, `${typeof routes.commitment}#${string}`>;
 

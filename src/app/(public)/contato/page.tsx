@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactServices } from "@/components/contact/contact-services";
-import { primaryContactServices } from "@/data/contact-services";
+import { primaryContactServices, additionalContactServices } from "@/data/contact-services";
 import { getContactPurpose } from "@/lib/contact";
 
 export const metadata: Metadata = {
@@ -16,12 +16,17 @@ export default function ContactPage() {
     ({ purpose }) => getContactPurpose(purpose).status !== "closed",
   );
 
-  const hasServices = visibleServices.length > 0;
+  const visibleAdditionalServices = additionalContactServices.filter(
+    ({ purpose }) => getContactPurpose(purpose).status !== "closed",
+  );
+
+  const hasServices = visibleServices.length > 0 || visibleAdditionalServices.length > 0;
 
   return (
     <main>
       <ContactHero hasServices={hasServices} />
-      <ContactServices services={visibleServices} />
+
+      <ContactServices services={visibleServices} additionalServices={visibleAdditionalServices} />
     </main>
   );
 }

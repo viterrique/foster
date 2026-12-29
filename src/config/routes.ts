@@ -38,6 +38,12 @@ export const transparencySectionIds = {
   documents: "documentacao",
 } as const;
 
+export const contactSectionIds = {
+  services: "atendimentos",
+  animalReturn: "reacolhimento",
+  information: "informacoes",
+} as const;
+
 export const routes = {
   ...paths,
 
@@ -71,6 +77,10 @@ export const routes = {
   transparencyAccountability: `${paths.transparency}#${transparencySectionIds.accountability}`,
   transparencyFAQ: `${paths.transparency}#${transparencySectionIds.faq}`,
   transparencyDocuments: `${paths.transparency}#${transparencySectionIds.documents}`,
+
+  contactServices: `${paths.contact}#${contactSectionIds.services}`,
+  contactReturn: `${paths.contact}#${contactSectionIds.animalReturn}`,
+  contactInformation: `${paths.contact}#${contactSectionIds.information}`,
 } as const;
 
 export type AppRoute = (typeof routes)[keyof typeof routes];

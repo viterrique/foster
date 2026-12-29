@@ -2,26 +2,41 @@ import { ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { commitmentSectionIds } from "@/config/routes";
 import { returnContactConfig } from "@/data/contact";
 import { cn } from "@/lib/cn";
 import { returnContactData } from "@/lib/return-contact";
 
-export function ReturnContact() {
+type ReturnContactProps = {
+  id?: string;
+  className?: string;
+};
+
+export function ReturnContact({ id, className }: ReturnContactProps) {
   const data = returnContactData;
 
   return (
     <div
-      id={commitmentSectionIds.returnContact}
-      className="mt-8 flex w-full flex-col items-center border-t border-moss/25 pt-8 md:mt-10 md:pt-10"
+      id={id}
+      className={cn(
+        "mt-8 flex w-full flex-col items-center",
+        "border-t border-moss/25 pt-8",
+        "md:mt-10 md:pt-10",
+        className,
+      )}
     >
       {data.state === "available" ? (
         <>
-          <p className="max-w-reading text-body font-medium text-balance text-forest">
+          <p
+            data-back-to-top-avoid
+            className="max-w-reading text-body font-medium text-balance text-forest"
+          >
             {returnContactConfig.invitation}
           </p>
 
-          <p className="mt-3 max-w-reading text-body leading-relaxed text-pretty text-muted">
+          <p
+            data-back-to-top-avoid
+            className="mt-3 max-w-reading text-body leading-relaxed text-pretty text-muted"
+          >
             {returnContactConfig.supportMessage}
           </p>
 
@@ -92,19 +107,31 @@ export function ReturnContact() {
           </div>
 
           {data.links.instagram && (
-            <p className="mt-4 max-w-reading text-small text-pretty text-muted">
+            <p
+              data-back-to-top-avoid
+              className="mt-4 max-w-reading text-small text-pretty text-muted"
+            >
               {data.instagramGuidance}
             </p>
           )}
         </>
       ) : (
         <>
-          <p className="max-w-reading text-body leading-relaxed text-pretty text-muted">
+          <p
+            data-back-to-top-avoid
+            className="max-w-reading text-body leading-relaxed text-pretty text-muted"
+          >
             {data.message}
           </p>
 
           <div className="mt-5">
-            <Badge className="bg-surface" variant="default" size="md" icon={Clock3}>
+            <Badge
+              data-back-to-top-avoid
+              className="bg-surface"
+              variant="default"
+              size="md"
+              icon={Clock3}
+            >
               {data.label}
             </Badge>
           </div>

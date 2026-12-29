@@ -39,3 +39,16 @@ export const returnContactConfig = {
 
   unavailableLabel: "Atendimento temporariamente indisponível",
 } as const;
+
+export const contactReturnContent = {
+  eyebrow: "Reacolhimento responsável",
+
+  title: "Nossos portões estarão sempre abertos.",
+
+  description:
+    "Sabemos que a vida pode mudar de maneiras inesperadas. Se você não puder mais cuidar de um animal adquirido ou adotado no Foster, queremos ajudar a encontrar um caminho seguro para ele.",
+
+  reassurance: "Você poderá conversar conosco com privacidade, respeito e sem julgamentos.",
+
+  commitmentLinkLabel: "Conheça nosso compromisso de reacolhimento",
+} as const;

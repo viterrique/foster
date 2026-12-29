@@ -1,6 +1,7 @@
 import { HouseHeart } from "lucide-react";
 
-import { ReturnContact } from "@/components/commitment/return-contact";
+import { ReturnContact } from "@/components/shared/return-contact";
+import { commitmentSectionIds } from "@/config/routes";
 import { institution } from "@/data/institution";
 
 export function ReturnMessage() {
@@ -38,7 +39,7 @@ export function ReturnMessage() {
           {closing}
         </p>
 
-        <ReturnContact />
+        <ReturnContact id={commitmentSectionIds.returnContact} />
       </div>
     </section>
   );

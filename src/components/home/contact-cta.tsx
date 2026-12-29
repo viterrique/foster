@@ -12,6 +12,7 @@ import {
   hasContactChannels,
 } from "@/lib/contact";
 import { getContactLinks } from "@/lib/contact-links";
+import { getContactMessage } from "@/lib/contact-messages";
 
 const contactQuestion =
   "Quer conhecer nossos pastores, adotar um amigo ou saber mais sobre as iniciativas do Foster?";
@@ -19,17 +20,19 @@ const contactQuestion =
 export function ContactCTA() {
   const purpose = getContactPurpose("general");
 
+  if (purpose.status === "closed") {
+    return null;
+  }
+
   const channels = getContactChannels("general");
 
-  const contactLinks = getContactLinks(channels);
+  const contactMessage = getContactMessage("general");
+
+  const contactLinks = getContactLinks(channels, contactMessage);
 
   const hasDirectContact = hasContactChannels(channels);
 
   const unavailableLabel = hasDirectContact ? null : getContactUnavailableLabel(purpose);
-
-  if (purpose.status === "closed") {
-    return null;
-  }
 
   const description = hasDirectContact
     ? `${contactQuestion} Estamos aqui para conversar com você.`
@@ -132,6 +135,15 @@ export function ContactCTA() {
             </div>
           )}
         </div>
+
+        {contactLinks.instagram && (
+          <p
+            data-back-to-top-avoid
+            className="mt-4 max-w-reading text-small text-pretty text-muted"
+          >
+            {contactMessage.instagramGuidance}
+          </p>
+        )}
       </Container>
     </section>
   );

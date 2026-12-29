@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
 import { ContactHero } from "@/components/contact/contact-hero";
+import { ContactServices } from "@/components/contact/contact-services";
+import { primaryContactServices } from "@/data/contact-services";
+import { getContactPurpose } from "@/lib/contact";
 
 export const metadata: Metadata = {
   title: "Contato | Canil Foster",
@@ -9,9 +12,16 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const visibleServices = primaryContactServices.filter(
+    ({ purpose }) => getContactPurpose(purpose).status !== "closed",
+  );
+
+  const hasServices = visibleServices.length > 0;
+
   return (
     <main>
-      <ContactHero />
+      <ContactHero hasServices={hasServices} />
+      <ContactServices services={visibleServices} />
     </main>
   );
 }

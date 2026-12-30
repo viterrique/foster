@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactServices } from "@/components/contact/contact-services";
 import { ContactReturn } from "@/components/contact/contact-return";
+import { ContactInformation } from "@/components/contact/contact-information";
 import { primaryContactServices, additionalContactServices } from "@/data/contact-services";
 import { getContactPurpose } from "@/lib/contact";
 
@@ -30,6 +31,8 @@ export default function ContactPage() {
       <ContactServices services={visibleServices} additionalServices={visibleAdditionalServices} />
 
       <ContactReturn hasServices={hasServices} />
+
+      <ContactInformation />
     </main>
   );
 }

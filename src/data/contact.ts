@@ -17,8 +17,9 @@ export const contactConfig = {
       value: null,
     },
   },
-
   location: null,
+  businessHours: null,
+  serviceArea: null,
 } as const satisfies ContactInfo;
 
 export const socialNetworks: readonly SocialNetwork[] = [];

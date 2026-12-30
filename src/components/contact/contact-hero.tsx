@@ -16,8 +16,6 @@ type ContactHeroProps = {
 export function ContactHero({ hasServices = false, hasReturnSection = false }: ContactHeroProps) {
   const isPreparing = Object.values(contactPurposes).every(({ status }) => status === "preparing");
 
-  const hasActions = hasServices || hasReturnSection;
-
   return (
     <section aria-labelledby="contact-hero-title" className="bg-ivory py-section">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
@@ -38,16 +36,14 @@ export function ContactHero({ hasServices = false, hasReturnSection = false }: C
           </h1>
 
           <p className="mt-6 max-w-reading text-lead text-pretty text-heading">
-            Seja para conhecer nossos pastores-alemães, oferecer um novo lar a um animal ou buscar
-            orientação para um reacolhimento, queremos que você encontre aqui o apoio de que
-            precisa.
+            Encontre o atendimento para aquisição, adoção ou reacolhimento e tire suas dúvidas sobre
+            o Foster.
           </p>
 
           {isPreparing && (
             <>
               <p className="mt-4 max-w-reading text-body leading-relaxed text-pretty text-muted">
-                O Foster está em fase de implantação. Nossos canais oficiais serão disponibilizados
-                nesta página assim que iniciarmos as atividades.
+                Publicaremos os canais oficiais aqui quando o Foster iniciar suas atividades.
               </p>
 
               <div className="mt-6">
@@ -58,26 +54,26 @@ export function ContactHero({ hasServices = false, hasReturnSection = false }: C
             </>
           )}
 
-          {hasActions && (
-            <div className="mt-8 flex flex-col items-start gap-4">
-              {hasServices && (
-                <a
-                  href={routes.contactServices}
-                  data-back-to-top-avoid
-                  className={cn(
-                    buttonVariants({
-                      variant: "primary",
-                      size: "lg",
-                    }),
-                    "w-full sm:w-auto",
-                    "max-[360px]:px-4 max-[360px]:text-base",
-                  )}
-                >
-                  Encontrar atendimento
-                  <ArrowDown size={20} aria-hidden="true" />
-                </a>
-              )}
+          <div className="mt-8 flex w-full flex-col items-start gap-3">
+            {hasServices && (
+              <a
+                href={routes.contactServices}
+                data-back-to-top-avoid
+                className={cn(
+                  buttonVariants({
+                    variant: "primary",
+                    size: "lg",
+                  }),
+                  "w-full sm:w-auto",
+                  "max-[360px]:px-4 max-[360px]:text-base",
+                )}
+              >
+                Encontrar atendimento
+                <ArrowDown size={20} aria-hidden="true" />
+              </a>
+            )}
 
+            <div className="flex w-full flex-col items-start gap-1">
               {hasReturnSection && (
                 <a
                   href={routes.contactReturn}
@@ -88,6 +84,7 @@ export function ContactHero({ hasServices = false, hasReturnSection = false }: C
                     "underline-offset-4 transition-colors duration-200",
                     "hover:text-saddle-dark hover:underline",
                     "focus-visible:outline-forest",
+                    "motion-reduce:transition-none",
                     "max-sm:w-full max-sm:justify-center",
                   )}
                 >
@@ -95,8 +92,26 @@ export function ContactHero({ hasServices = false, hasReturnSection = false }: C
                   <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
                 </a>
               )}
+
+              <a
+                href={routes.contactInformation}
+                data-back-to-top-avoid
+                className={cn(
+                  "inline-flex min-h-11 items-center gap-2",
+                  "text-small font-medium text-muted",
+                  "underline-offset-4 transition-colors duration-200",
+                  "hover:text-forest hover:underline",
+                  "focus-visible:outline-forest",
+                  "motion-reduce:transition-none",
+                  "max-sm:w-full max-sm:justify-center",
+                )}
+              >
+                <span className="text-center text-balance">Horários, localização e visitas</span>
+
+                <ArrowDown size={16} aria-hidden="true" className="shrink-0" />
+              </a>
             </div>
-          )}
+          </div>
         </div>
 
         <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-sage">

@@ -28,7 +28,6 @@ export function ContactAdditionalServices({
           as="h3"
           headingId="contact-additional-services-title"
           title="Outros atendimentos"
-          description="Encontre o assunto mais adequado para conversar com a nossa equipe."
           align="center"
         />
       )}

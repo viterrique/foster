@@ -105,7 +105,6 @@ export function ContactInformation() {
           headingId="contact-information-title"
           eyebrow={content.eyebrow}
           title={content.title}
-          description={content.description}
           align="center"
         />
 

@@ -1,6 +1,7 @@
 import { contactConfig } from "@/data/contact";
 import { contactInformationContent } from "@/data/contact-information";
 import { contactPurposes } from "@/data/contact-purposes";
+import { formatBusinessHoursSchedule, getBusinessHours } from "@/lib/business-hours";
 import { isContactPurposeAvailable } from "@/lib/contact";
 
 import type { ContactInfo, ContactPurposes } from "@/types/contact";
@@ -9,9 +10,16 @@ export function getContactInformation(
   config: ContactInfo = contactConfig,
   purposes: ContactPurposes = contactPurposes,
 ) {
-  const businessHours = config.businessHours?.filter(
-    ({ days, hours }) => days.trim() && hours.trim(),
+  const schedule = getBusinessHours(
+    {
+      purpose: "general",
+      institutional: config.businessHours,
+      specialized: config.specializedBusinessHours,
+    },
+    purposes,
   );
+
+  const businessHours = schedule ? formatBusinessHoursSchedule(schedule) : null;
 
   const location = config.location?.trim() || null;
 
@@ -25,7 +33,7 @@ export function getContactInformation(
     visitConfig.status === "available" && !hasVisitChannels ? "unavailable" : visitConfig.status;
 
   return {
-    businessHours: businessHours?.length ? businessHours : null,
+    businessHours: businessHours?.entries ?? null,
 
     location,
 

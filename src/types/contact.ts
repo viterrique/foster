@@ -54,7 +54,8 @@ export type ContactLinks = Record<ContactChannel, string | null>;
 export type ContactInfo = {
   channels: ContactChannels;
   location: string | null;
-  businessHours: readonly ContactBusinessHours[] | null;
+  businessHours: BusinessHoursSchedule | null;
+  specializedBusinessHours: SpecializedBusinessHours;
   serviceArea: string | null;
 };
 
@@ -103,11 +104,6 @@ export type ContactMessage = {
 };
 
 export type ContactMessages = Record<ContactPurpose, ContactMessage>;
-
-export type ContactBusinessHours = {
-  days: string;
-  hours: string;
-};
 
 export type BusinessDay =
   "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "holiday";

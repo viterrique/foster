@@ -17,8 +17,13 @@ export const contactConfig = {
       value: null,
     },
   },
+
   location: null,
+
   businessHours: null,
+
+  specializedBusinessHours: {},
+
   serviceArea: null,
 } as const satisfies ContactInfo;
 

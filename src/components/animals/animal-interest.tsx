@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 
+import { BusinessHours } from "@/components/shared/business-hours";
 import { buttonVariants } from "@/components/ui/button";
 import { routes } from "@/config/routes";
-import { getAnimalInterestLinks, getAnimalInterestPurpose } from "@/lib/animal-interest";
+import {
+  getAnimalInterestBusinessHours,
+  getAnimalInterestLinks,
+  getAnimalInterestPurpose,
+} from "@/lib/animal-interest";
 import { getContactPurpose, getContactUnavailableLabel } from "@/lib/contact";
 import { getAnimalInstagramGuidance } from "@/lib/contact-messages";
 import { cn } from "@/lib/cn";
@@ -127,6 +132,8 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
 
   const instagramGuidance = getAnimalInstagramGuidance(animal);
 
+  const businessHours = getAnimalInterestBusinessHours(animal);
+
   return (
     <section>
       <h2 data-back-to-top-avoid className="text-h4 text-heading">
@@ -208,6 +215,25 @@ export function AnimalInterest({ animal }: AnimalInterestProps) {
           <strong className="wrap-anywhere">{instagramGuidance.id}</strong>
           {instagramGuidance.ending}
         </p>
+      )}
+
+      {businessHours && (
+        <div className="mt-5 border-t border-moss/20 pt-4">
+          <h3
+            data-back-to-top-avoid
+            className="flex items-center gap-2 font-body text-small font-medium text-forest"
+          >
+            <Clock3
+              size={18}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              className="shrink-0 text-moss"
+            />
+            Horários de atendimento
+          </h3>
+
+          <BusinessHours schedule={businessHours} variant="inline" className="mt-2" />
+        </div>
       )}
 
       <p data-back-to-top-avoid className="mt-4 text-small text-muted">

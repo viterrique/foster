@@ -1,3 +1,5 @@
+import type { BusinessHoursSchedule } from "@/types/contact";
+
 export type AnimalSpecies = "dog" | "cat" | "rabbit" | "bird" | "other";
 
 export type AnimalSex = "male" | "female" | "unknown";
@@ -40,6 +42,8 @@ export type AnimalBase = {
   images: readonly AnimalImage[];
 
   featured: boolean;
+
+  interestBusinessHours?: BusinessHoursSchedule;
 };
 
 export type SaleAnimal = AnimalBase & {

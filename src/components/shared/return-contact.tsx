@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock3, Mail, MessageCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { BusinessHours } from "@/components/shared/business-hours";
 import { returnContactConfig } from "@/data/contact";
 import { cn } from "@/lib/cn";
 import { returnContactData } from "@/lib/return-contact";
@@ -113,6 +114,35 @@ export function ReturnContact({ id, className }: ReturnContactProps) {
             >
               {data.instagramGuidance}
             </p>
+          )}
+
+          <div className="mt-6 w-full max-w-reading text-center">
+            <p data-back-to-top-avoid className="text-body font-medium text-balance text-forest">
+              {returnContactConfig.priorityTitle}
+            </p>
+
+            <p data-back-to-top-avoid className="mt-2 text-small text-balance text-muted">
+              {returnContactConfig.priorityMessage}
+            </p>
+          </div>
+          {data.businessHours && (
+            <div className="mt-5 w-full max-w-reading text-center">
+              <p
+                data-back-to-top-avoid
+                className="flex items-center justify-center gap-2 text-small font-medium text-forest"
+              >
+                <Clock3
+                  size={18}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                  className="shrink-0 text-moss"
+                />
+
+                {returnContactConfig.businessHoursTitle}
+              </p>
+
+              <BusinessHours schedule={data.businessHours} variant="inline" className="mt-2" />
+            </div>
           )}
         </>
       ) : (

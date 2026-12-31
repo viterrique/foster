@@ -8,6 +8,13 @@ export const contactInformationContent = {
 
     preparing: "Divulgaremos os horários no início das atividades.",
 
+    missing: "Os horários de atendimento ainda não estão disponíveis para consulta.",
+
+    unavailable:
+      "O atendimento geral está temporariamente indisponível. Consulte esta página novamente em breve.",
+
+    closed: "O atendimento geral foi encerrado.",
+
     additionalInformation:
       "Mensagens recebidas fora desses horários serão respondidas assim que possível, durante o período de atendimento.",
   },

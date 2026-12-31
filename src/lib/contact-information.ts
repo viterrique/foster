@@ -4,12 +4,41 @@ import { contactPurposes } from "@/data/contact-purposes";
 import { formatBusinessHoursSchedule, getBusinessHours } from "@/lib/business-hours";
 import { isContactPurposeAvailable } from "@/lib/contact";
 
-import type { ContactInfo, ContactPurposes } from "@/types/contact";
+import type { ContactInfo, ContactPurposes, FormattedBusinessHoursSchedule } from "@/types/contact";
 
-export function getContactInformation(
-  config: ContactInfo = contactConfig,
-  purposes: ContactPurposes = contactPurposes,
-) {
+type BusinessHoursInformation =
+  | {
+      status: "available";
+      schedule: FormattedBusinessHoursSchedule;
+      maxPeriodsPerEntry: number;
+      message: null;
+    }
+  | {
+      status: "preparing" | "missing" | "unavailable" | "closed";
+      schedule: null;
+      message: string;
+    };
+
+function getBusinessHoursInformation(
+  config: ContactInfo,
+  purposes: ContactPurposes,
+): BusinessHoursInformation {
+  const content = contactInformationContent.businessHours;
+
+  const general = purposes.general;
+
+  if (general.status !== "available") {
+    return {
+      status: general.status,
+      schedule: null,
+
+      message:
+        general.status === "unavailable"
+          ? general.reason.trim() || content.unavailable
+          : content[general.status],
+    };
+  }
+
   const schedule = getBusinessHours(
     {
       purpose: "general",
@@ -19,7 +48,35 @@ export function getContactInformation(
     purposes,
   );
 
-  const businessHours = schedule ? formatBusinessHoursSchedule(schedule) : null;
+  const formattedSchedule = schedule ? formatBusinessHoursSchedule(schedule) : null;
+
+  if (!schedule || !formattedSchedule) {
+    return {
+      status: "missing",
+      schedule: null,
+      message: content.missing,
+    };
+  }
+
+  const maxPeriodsPerEntry = schedule.entries.reduce(
+    (maximum, entry) =>
+      entry.status === "regular" ? Math.max(maximum, entry.periods.length) : maximum,
+    0,
+  );
+
+  return {
+    status: "available",
+    schedule: formattedSchedule,
+    maxPeriodsPerEntry,
+    message: null,
+  };
+}
+
+export function getContactInformation(
+  config: ContactInfo = contactConfig,
+  purposes: ContactPurposes = contactPurposes,
+) {
+  const businessHours = getBusinessHoursInformation(config, purposes);
 
   const location = config.location?.trim() || null;
 
@@ -32,8 +89,10 @@ export function getContactInformation(
   const visitStatus =
     visitConfig.status === "available" && !hasVisitChannels ? "unavailable" : visitConfig.status;
 
+  const hasGeneralChannels = isContactPurposeAvailable("general", purposes, config.channels);
+
   return {
-    businessHours: businessHours?.entries ?? null,
+    businessHours,
 
     location,
 
@@ -47,6 +106,8 @@ export function getContactInformation(
           ? visitConfig.reason
           : contactInformationContent.visits[visitStatus],
     },
+
+    hasGeneralChannels,
   };
 }
 

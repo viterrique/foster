@@ -1,5 +1,6 @@
 import { CalendarDays, Clock3, MapPin, MapPinned, type LucideIcon } from "lucide-react";
 
+import { BusinessHours } from "@/components/shared/business-hours";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { contactSectionIds } from "@/config/routes";
@@ -19,7 +20,12 @@ type ContactInformationItem = {
 export function ContactInformation() {
   const content = contactInformationContent;
 
-  const { businessHours, location, serviceArea, visits } = contactInformation;
+  const { businessHours, location, serviceArea, visits, hasGeneralChannels } = contactInformation;
+
+  const shouldShowResponseMessage =
+    hasGeneralChannels &&
+    businessHours.status === "available" &&
+    businessHours.schedule.entries.some((entry) => entry.status === "regular");
 
   const items = [
     {
@@ -27,25 +33,16 @@ export function ContactInformation() {
       title: content.businessHours.title,
       icon: Clock3,
 
-      content: (
-        <>
-          {businessHours ? (
-            <ul className="space-y-2">
-              {businessHours.map(({ days, hours }) => (
-                <li key={`${days}-${hours}`}>
-                  <span className="font-medium text-forest">{days}</span>
+      content:
+        businessHours.status === "available" ? (
+          <>
+            <BusinessHours schedule={businessHours.schedule} />
 
-                  <span className="block">{hours}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{content.businessHours.preparing}</p>
-          )}
-
-          {businessHours && <p>{content.businessHours.additionalInformation}</p>}
-        </>
-      ),
+            {shouldShowResponseMessage && <p>{content.businessHours.additionalInformation}</p>}
+          </>
+        ) : (
+          <p>{businessHours.message}</p>
+        ),
     },
 
     {

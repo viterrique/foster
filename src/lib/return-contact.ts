@@ -1,14 +1,39 @@
-import { returnContactConfig } from "@/data/contact";
+import { contactConfig, returnContactConfig } from "@/data/contact";
 import { contactPurposes } from "@/data/contact-purposes";
+import { formatBusinessHoursSchedule, getBusinessHours } from "@/lib/business-hours";
 import { getContactChannels } from "@/lib/contact";
 import { getContactLinks } from "@/lib/contact-links";
 import { getContactMessage } from "@/lib/contact-messages";
 
-import type { ContactChannels, ContactPurposes } from "@/types/contact";
+import type {
+  ContactChannels,
+  ContactInfo,
+  ContactPurposes,
+  FormattedBusinessHoursSchedule,
+} from "@/types/contact";
+
+type ReturnBusinessHoursConfig = Pick<ContactInfo, "businessHours" | "specializedBusinessHours">;
+
+function getReturnBusinessHours(
+  config: ReturnBusinessHoursConfig,
+  purposes: ContactPurposes,
+): FormattedBusinessHoursSchedule | null {
+  const schedule = getBusinessHours(
+    {
+      purpose: "return",
+      institutional: config.businessHours,
+      specialized: config.specializedBusinessHours,
+    },
+    purposes,
+  );
+
+  return schedule ? formatBusinessHoursSchedule(schedule) : null;
+}
 
 export function getReturnContactData(
   purposes: ContactPurposes = contactPurposes,
   institutionalChannels?: ContactChannels,
+  hoursConfig: ReturnBusinessHoursConfig = contactConfig,
 ) {
   if (purposes.return.status === "preparing") {
     return {
@@ -34,10 +59,13 @@ export function getReturnContactData(
     } as const;
   }
 
+  const businessHours = getReturnBusinessHours(hoursConfig, purposes);
+
   return {
     state: "available",
     links,
     instagramGuidance: contactMessage.instagramGuidance,
+    businessHours,
   } as const;
 }
 

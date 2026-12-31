@@ -35,6 +35,12 @@ export const returnContactConfig = {
   supportMessage:
     "Mesmo que você ainda esteja avaliando essa decisão, nossa equipe poderá conversar com você e ajudar a compreender as alternativas disponíveis.",
 
+  priorityTitle: "Você pode nos enviar uma mensagem a qualquer momento.",
+
+  priorityMessage:
+    "Nossa equipe dará prioridade à sua solicitação e responderá assim que possível.",
+
+  businessHoursTitle: "Horários habituais de resposta",
   preparingMessage:
     "O Foster ainda está em fase de implantação. Quando iniciarmos nossas atividades, você encontrará aqui os canais para solicitar o reacolhimento responsável.",
 

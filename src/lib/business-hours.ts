@@ -1,12 +1,18 @@
+import { contactPurposes } from "@/data/contact-purposes";
+import { INDIVIDUAL_BUSINESS_HOURS_PURPOSES } from "@/types/contact";
+
 import type {
   BusinessDay,
   BusinessHoursEntry,
+  BusinessHoursResolutionOptions,
   BusinessHoursSchedule,
   BusinessPeriod,
+  ContactPurpose,
+  ContactPurposes,
   FormattedBusinessHoursEntry,
   FormattedBusinessHoursSchedule,
+  IndividualBusinessHoursPurpose,
 } from "@/types/contact";
-
 type Weekday = Exclude<BusinessDay, "holiday">;
 
 const BUSINESS_TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
@@ -469,4 +475,80 @@ export function formatBusinessHoursSchedule(
     timeZone,
     entries,
   };
+}
+
+function isIndividualBusinessHoursPurpose(
+  purpose: ContactPurpose,
+): purpose is IndividualBusinessHoursPurpose {
+  return INDIVIDUAL_BUSINESS_HOURS_PURPOSES.some((allowedPurpose) => allowedPurpose === purpose);
+}
+
+export function resolveBusinessHoursSchedule(
+  institutional: BusinessHoursSchedule | null,
+  specialized?: BusinessHoursSchedule,
+  individual?: BusinessHoursSchedule,
+): BusinessHoursSchedule | null {
+  if (individual !== undefined) {
+    return isValidBusinessHoursSchedule(individual) ? individual : null;
+  }
+
+  if (specialized !== undefined) {
+    return isValidBusinessHoursSchedule(specialized) ? specialized : null;
+  }
+
+  if (!institutional || !isValidBusinessHoursSchedule(institutional)) {
+    return null;
+  }
+
+  return institutional;
+}
+
+function hasRegularBusinessHours(schedule: BusinessHoursSchedule): boolean {
+  return schedule.entries.some((entry) => entry.status === "regular");
+}
+
+export function resolveReturnBusinessHoursSchedule(
+  institutional: BusinessHoursSchedule | null,
+  specialized?: BusinessHoursSchedule,
+): BusinessHoursSchedule | null {
+  if (
+    specialized &&
+    isValidBusinessHoursSchedule(specialized) &&
+    hasRegularBusinessHours(specialized)
+  ) {
+    return specialized;
+  }
+
+  if (
+    institutional &&
+    isValidBusinessHoursSchedule(institutional) &&
+    hasRegularBusinessHours(institutional)
+  ) {
+    return institutional;
+  }
+
+  return null;
+}
+
+export function getBusinessHours(
+  options: BusinessHoursResolutionOptions,
+  purposes: ContactPurposes = contactPurposes,
+): BusinessHoursSchedule | null {
+  const { purpose, institutional, specialized } = options;
+
+  if (purposes[purpose].status !== "available") {
+    return null;
+  }
+
+  const specializedSchedule = specialized?.[purpose];
+
+  if (purpose === "return") {
+    return resolveReturnBusinessHoursSchedule(institutional, specializedSchedule);
+  }
+
+  const individualSchedule = isIndividualBusinessHoursPurpose(purpose)
+    ? options.individual
+    : undefined;
+
+  return resolveBusinessHoursSchedule(institutional, specializedSchedule, individualSchedule);
 }

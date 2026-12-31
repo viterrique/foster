@@ -155,3 +155,26 @@ export type FormattedBusinessHoursSchedule = {
 };
 
 export type SpecializedBusinessHours = Partial<Record<ContactPurpose, BusinessHoursSchedule>>;
+
+export const INDIVIDUAL_BUSINESS_HOURS_PURPOSES = [
+  "acquisition",
+  "adoption",
+  "followUp",
+  "visit",
+] as const satisfies readonly ContactPurpose[];
+
+export type IndividualBusinessHoursPurpose = (typeof INDIVIDUAL_BUSINESS_HOURS_PURPOSES)[number];
+
+export type BusinessHoursResolutionOptions = {
+  institutional: BusinessHoursSchedule | null;
+  specialized?: SpecializedBusinessHours;
+} & (
+  | {
+      purpose: IndividualBusinessHoursPurpose;
+      individual?: BusinessHoursSchedule;
+    }
+  | {
+      purpose: Exclude<ContactPurpose, IndividualBusinessHoursPurpose>;
+      individual?: never;
+    }
+);

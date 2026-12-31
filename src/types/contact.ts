@@ -51,12 +51,67 @@ export type ResolvedContactChannels = Record<ContactChannel, string | null>;
 
 export type ContactLinks = Record<ContactChannel, string | null>;
 
+export const BRAZILIAN_STATES = [
+  "AC",
+  "AL",
+  "AP",
+  "AM",
+  "BA",
+  "CE",
+  "DF",
+  "ES",
+  "GO",
+  "MA",
+  "MT",
+  "MS",
+  "MG",
+  "PA",
+  "PB",
+  "PR",
+  "PE",
+  "PI",
+  "RJ",
+  "RN",
+  "RS",
+  "RO",
+  "RR",
+  "SC",
+  "SP",
+  "SE",
+  "TO",
+] as const;
+
+export type BrazilianState = (typeof BRAZILIAN_STATES)[number];
+
+export type ContactLocation = {
+  readonly city: string;
+  readonly state: BrazilianState;
+};
+
+export const SERVICE_AREA_SCOPES = [
+  "municipal",
+  "regional",
+  "statewide",
+  "national",
+  "international",
+  "individual",
+] as const;
+
+export type ServiceAreaScope = (typeof SERVICE_AREA_SCOPES)[number];
+
+export type ServiceArea = {
+  readonly acquisition: ServiceAreaScope;
+  readonly adoption: ServiceAreaScope;
+  readonly rescue: "individual";
+  readonly return?: never;
+};
+
 export type ContactInfo = {
   channels: ContactChannels;
-  location: string | null;
+  location: ContactLocation | null;
   businessHours: BusinessHoursSchedule | null;
   specializedBusinessHours: SpecializedBusinessHours;
-  serviceArea: string | null;
+  serviceArea: ServiceArea | null;
 };
 
 export type PreparingContactPurpose = {

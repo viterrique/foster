@@ -3,6 +3,8 @@ import { contactInformationContent } from "@/data/contact-information";
 import { contactPurposes } from "@/data/contact-purposes";
 import { formatBusinessHoursSchedule, getBusinessHours } from "@/lib/business-hours";
 import { isContactPurposeAvailable } from "@/lib/contact";
+import { formatContactLocation } from "@/lib/contact-location";
+import { formatServiceArea } from "@/lib/service-area";
 
 import type { ContactInfo, ContactPurposes, FormattedBusinessHoursSchedule } from "@/types/contact";
 
@@ -78,9 +80,9 @@ export function getContactInformation(
 ) {
   const businessHours = getBusinessHoursInformation(config, purposes);
 
-  const location = config.location?.trim() || null;
+  const location = formatContactLocation(config.location);
 
-  const serviceArea = config.serviceArea?.trim() || null;
+  const serviceArea = formatServiceArea(config.serviceArea);
 
   const visitConfig = purposes.visit;
 

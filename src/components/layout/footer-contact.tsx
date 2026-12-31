@@ -1,5 +1,4 @@
 import { ArrowRight, ArrowUpRight, Clock3, Mail, MapPin, MessageCircle } from "lucide-react";
-import Link from "next/link";
 
 import { BusinessHours } from "@/components/shared/business-hours";
 import { routes } from "@/config/routes";
@@ -19,8 +18,7 @@ const footerContactLinkStyles =
   "inline-flex min-h-11 max-w-full items-center gap-3 text-base text-sage transition-colors duration-200 ease-foster hover:text-golden hover:underline hover:underline-offset-4 focus-visible:outline-ivory";
 
 const footerBusinessHoursLinkStyles =
-  "inline-flex min-h-11 max-w-full items-center gap-2 text-small font-medium text-golden transition-colors duration-200 ease-foster hover:text-ivory hover:underline hover:underline-offset-4 focus-visible:outline-ivory";
-
+  "mt-2 inline-flex min-h-11 max-w-full items-center gap-2 text-small font-medium text-golden transition-colors duration-200 ease-foster hover:underline hover:underline-offset-4 focus-visible:outline-ivory";
 const FOOTER_MAX_BUSINESS_HOURS_ENTRIES = 3;
 
 const FOOTER_MAX_PERIODS_PER_ENTRY = 2;
@@ -237,7 +235,7 @@ export function FooterContact({ data }: FooterContactProps) {
       {businessHours && (
         <div className="min-w-0">
           {businessHours.mode === "link" ? (
-            <Link
+            <a
               href={routes.contactInformation}
               data-back-to-top-avoid
               className={footerContactLinkStyles}
@@ -245,7 +243,7 @@ export function FooterContact({ data }: FooterContactProps) {
               <Clock3 size={20} aria-hidden="true" className="shrink-0 text-golden" />
 
               <span className="min-w-0 wrap-anywhere">Consultar horários de atendimento</span>
-            </Link>
+            </a>
           ) : (
             <div className="flex min-w-0 items-start gap-3">
               <Clock3 size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-golden" />
@@ -260,7 +258,7 @@ export function FooterContact({ data }: FooterContactProps) {
                 <BusinessHours schedule={businessHours.schedule} variant="compact" />
 
                 {businessHours.mode === "summary" && (
-                  <Link
+                  <a
                     href={routes.contactInformation}
                     data-back-to-top-avoid
                     className={footerBusinessHoursLinkStyles}
@@ -268,7 +266,7 @@ export function FooterContact({ data }: FooterContactProps) {
                     <span className="min-w-0 wrap-anywhere">Ver horários completos</span>
 
                     <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
-                  </Link>
+                  </a>
                 )}
               </div>
             </div>

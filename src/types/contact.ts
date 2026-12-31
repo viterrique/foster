@@ -138,9 +138,20 @@ export type ClosedBusinessHours = {
 export type BusinessHoursEntry =
   RegularBusinessHours | AppointmentBusinessHours | ClosedBusinessHours;
 
+export type FormattedBusinessHoursEntry = {
+  status: BusinessHoursEntry["status"];
+  days: string;
+  hours: string;
+};
+
 export type BusinessHoursSchedule = {
   timeZone: string;
   entries: readonly [BusinessHoursEntry, ...BusinessHoursEntry[]];
+};
+
+export type FormattedBusinessHoursSchedule = {
+  timeZone: string;
+  entries: readonly FormattedBusinessHoursEntry[];
 };
 
 export type SpecializedBusinessHours = Partial<Record<ContactPurpose, BusinessHoursSchedule>>;

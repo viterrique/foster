@@ -125,7 +125,7 @@ export function ReturnContact({ id, className }: ReturnContactProps) {
               {returnContactConfig.priorityMessage}
             </p>
           </div>
-          
+
           {data.businessHours && (
             <div className="mt-5 w-full max-w-reading text-center">
               <p

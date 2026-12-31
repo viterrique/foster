@@ -1,6 +1,6 @@
 import type { ContactPurposes } from "@/types/contact";
 
-export const contactPurposes = {
+export const contactPurposes: ContactPurposes = {
   acquisition: {
     status: "preparing",
   },

@@ -41,7 +41,7 @@ export const returnContactConfig = {
     "Nossa equipe dará prioridade à sua solicitação e responderá assim que possível.",
 
   businessHoursTitle: "Horários habituais de resposta",
-  
+
   preparingMessage:
     "O Foster ainda está em fase de implantação. Quando iniciarmos nossas atividades, você encontrará aqui os canais para solicitar o reacolhimento responsável.",
 

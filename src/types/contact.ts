@@ -108,3 +108,39 @@ export type ContactBusinessHours = {
   days: string;
   hours: string;
 };
+
+export type BusinessDay =
+  "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday" | "holiday";
+
+export type BusinessPeriod = {
+  opensAt: string;
+  closesAt: string;
+};
+
+export type RegularBusinessHours = {
+  status: "regular";
+  days: readonly [BusinessDay, ...BusinessDay[]];
+  periods: readonly [BusinessPeriod, ...BusinessPeriod[]];
+};
+
+export type AppointmentBusinessHours = {
+  status: "appointment";
+  days: readonly [BusinessDay, ...BusinessDay[]];
+  periods?: never;
+};
+
+export type ClosedBusinessHours = {
+  status: "closed";
+  days: readonly [BusinessDay, ...BusinessDay[]];
+  periods?: never;
+};
+
+export type BusinessHoursEntry =
+  RegularBusinessHours | AppointmentBusinessHours | ClosedBusinessHours;
+
+export type BusinessHoursSchedule = {
+  timeZone: string;
+  entries: readonly [BusinessHoursEntry, ...BusinessHoursEntry[]];
+};
+
+export type SpecializedBusinessHours = Partial<Record<ContactPurpose, BusinessHoursSchedule>>;
